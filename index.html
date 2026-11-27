@@ -3,375 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JD decoder</title>
-<meta name="description" content="What recruiters ask for, role by role, from 40 invented job descriptions. For first-year PGDM students graduating in 2028.">
+<title>JD Decoder</title>
+<meta name="description" content="Decode your career fit: tick your skills and see how well you match 40 invented job descriptions for summer internships and management-trainee roles.">
 <style>
 :root {
-  --bg: #f6f5f1;
-  --surface: #ffffff;
-  --surface-2: #efede6;
-  --ink: #1c1c1a;
-  --muted: #5d5b55;
-  --line: #d9d5ca;
-  --accent: #1d5c86;
-  --accent-ink: #ffffff;
-  --accent-soft: #e2edf5;
-  --bar: #1d5c86;
-  --warn: #8a4b00;
-  --warn-soft: #fbf0dc;
-  --focus: #c2410c;
-  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #161615;
-    --surface: #201f1d;
-    --surface-2: #2a2926;
-    --ink: #ecebe6;
-    --muted: #aaa79e;
-    --line: #3b3a36;
-    --accent: #7db8e0;
-    --accent-ink: #0d1d29;
-    --accent-soft: #1d3140;
-    --bar: #7db8e0;
-    --warn: #f0b768;
-    --warn-soft: #3a2c17;
-    --focus: #fb923c;
-    --shadow: none;
-  }
+  --bg: #ffffff;
+  --soft: #f7f6fd;
+  --line: #e6e4f3;
+  --ink: #1b1c33;
+  --muted: #5d5f7c;
+  --navy: #1f1d4a;
+  --navy-2: #2b2868;
+  --side-ink: #eceaff;
+  --side-muted: #b8b5e4;
+  --purple: #6553d4;
+  --purple-2: #8a7cee;
+  --purple-soft: #efecfd;
+  --purple-ink: #4a3ab3;
+  --good: #1d7448;
+  --good-soft: #e5f4ec;
+  --mid: #9a4a00;
+  --mid-soft: #fff0e0;
+  --high: #b0213a;
+  --high-soft: #fde9ec;
+  --focus: #d9480f;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(31, 29, 74, .05), 0 6px 18px rgba(31, 29, 74, .05);
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15.5px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-a { color: var(--accent); }
+a { color: var(--purple-ink); }
+button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-.skip { position: absolute; left: -999px; top: 0; }
-.skip:focus { left: 8px; top: 8px; background: var(--surface); padding: 8px; z-index: 10; }
 [hidden] { display: none !important; }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* header */
-header.site { background: var(--surface); border-bottom: 1px solid var(--line); }
-header.site .wrap { padding-top: 28px; padding-bottom: 22px; }
-.eyebrow { margin: 0 0 4px; font-size: .85rem; color: var(--muted); letter-spacing: .02em; }
-h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.15; }
-.lede { margin: 0 0 12px; font-size: 1.08rem; max-width: 62ch; }
-.invented {
-  display: inline-block; margin: 0 0 14px; padding: 6px 10px; border: 1px dashed var(--warn);
-  background: var(--warn-soft); color: var(--ink); border-radius: 6px; font-size: .95rem;
+/* ---------- layout ---------- */
+.layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  background: linear-gradient(180deg, var(--navy) 0%, #191741 100%); color: var(--side-ink);
+  padding: 22px 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 22px;
 }
-nav.jump { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .95rem; }
-nav.jump a { font-weight: 600; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.brand strong { display: block; font-size: 1.3rem; line-height: 1.1; color: #fff; }
+.brand span { font-size: .82rem; color: var(--side-muted); }
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav a {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
+  color: var(--side-ink); text-decoration: none; font-weight: 500;
+}
+.nav a:hover { background: rgba(255, 255, 255, .08); }
+.nav a.on { background: var(--purple-2); color: #fff; }
+.nav svg { flex: none; }
+.side-foot { margin-top: auto; font-size: .8rem; color: var(--side-muted); padding: 0 8px; }
+.side-foot p { margin: 0 0 8px; }
+.side-foot .lbl { margin: 2px 0; }
+.side-foot .src.jd, .side-foot .src.calc, .side-foot .src.ai { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.45); }
+main { padding: 28px 32px 40px; min-width: 0; }
+section, header.top { scroll-margin-top: 16px; }
 
-section.block { padding: 28px 0 8px; }
-h2 { font-size: 1.4rem; margin: 0 0 6px; line-height: 1.25; }
-h3 { font-size: 1.1rem; margin: 18px 0 6px; }
-.sub { margin: 0 0 14px; color: var(--muted); max-width: 72ch; }
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; height: auto; padding: 14px 16px; gap: 10px; }
+  .nav { flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
+  .nav a { white-space: nowrap; padding: 8px 10px; font-size: .9rem; }
+  .side-foot { display: none; }
+  main { padding: 20px 16px 32px; }
+}
+
+/* ---------- header and cards ---------- */
+header.top h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 3.2vw, 2.2rem); line-height: 1.15; letter-spacing: -.01em; }
+header.top p { margin: 0 0 6px; color: var(--muted); max-width: 70ch; }
+.invented { display: inline-block; font-size: .85rem; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--mid); background: var(--mid-soft); color: var(--ink); }
+.grid { display: grid; gap: 18px; margin-top: 18px; }
+.kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.two { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1180px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .halves { grid-template-columns: minmax(0, 1fr); } }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 18px 20px; min-width: 0;
+}
+@media (max-width: 520px) { .card { padding: 14px; } }
+.card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 4px; }
+.card h2 { margin: 0; font-size: 1.2rem; }
+.card .sub { margin: 0 0 12px; color: var(--muted); font-size: .92rem; }
+
+/* source labels: what is extracted, calculated or suggested */
+.src { display: inline-flex; align-items: center; gap: 4px; font-size: .72rem; font-weight: 700; letter-spacing: .02em; padding: 1px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.src.jd { color: var(--navy-2); border-color: var(--navy-2); }
+.src.calc { color: var(--purple-ink); border-color: var(--purple); background: var(--purple-soft); }
+.src.ai { color: var(--purple-ink); border-color: var(--purple); border-style: dashed; }
+
+/* KPI cards */
+.kpi { display: flex; align-items: center; gap: 14px; padding: 16px 18px; text-align: left; cursor: pointer; width: 100%; background: #fff; }
+.kpi:hover { border-color: var(--purple-2); }
+.kpi .ico { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--purple-soft); color: var(--purple-ink); }
+.kpi b { display: block; font-size: 1.8rem; line-height: 1.1; }
+.kpi span { color: var(--muted); font-size: .9rem; }
+.kpi small { display: block; color: var(--muted); font-size: .78rem; }
+@media (max-width: 520px) { .kpi small { display: none; } .kpi { padding: 12px; gap: 10px; } .kpi .ico { width: 40px; height: 40px; } .kpi b { font-size: 1.5rem; } }
 
 /* buttons */
-button { font: inherit; color: inherit; }
-.link {
-  background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline;
-  text-underline-offset: 2px; cursor: pointer; font-weight: 600;
-}
-.chip {
-  display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line);
-  background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: .88rem;
-  cursor: pointer; color: var(--ink); line-height: 1.3;
-}
-.chip:hover { border-color: var(--accent); }
-.chip.jd { font-weight: 600; font-variant-numeric: tabular-nums; }
-.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.btn {
-  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--accent);
-  background: var(--surface); color: var(--accent); border-radius: 6px; padding: 6px 12px;
-  cursor: pointer; font-weight: 600; font-size: .92rem;
-}
-.btn:hover { background: var(--accent-soft); }
+.link { background: none; border: 0; padding: 0; color: var(--purple-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font-weight: 600; }
+.chip { display: inline-flex; align-items: center; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px; font-size: .85rem; cursor: pointer; font-weight: 600; color: var(--ink); }
+.chip:hover { border-color: var(--purple); }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--purple); background: #fff; color: var(--purple-ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: .9rem; }
+.btn:hover { background: var(--purple-soft); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.tab { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: .9rem; }
+.tab[aria-pressed="true"] { background: var(--purple-2); border-color: var(--purple-2); color: #fff; }
 
-/* switch */
-.controls {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 16px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+/* my skills */
+.year { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.year label { font-weight: 600; }
+select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--muted); background: #fff; color: var(--ink); max-width: 100%; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--soft);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: .88rem; line-height: 1.25; text-align: left;
 }
-.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
-.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.switch .track {
-  flex: none; width: 46px; height: 26px; border-radius: 999px; background: var(--line);
-  position: relative; transition: background .15s; border: 1px solid var(--muted);
-}
-.switch .track::after {
-  content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s;
-}
-.switch input:checked + .track { background: var(--accent); border-color: var(--accent); }
-.switch input:checked + .track::after { transform: translateX(20px); }
-.switch input:focus-visible + .track { outline: 3px solid var(--focus); outline-offset: 2px; }
-.switch .state { font-size: .8rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; }
-.controls .status { color: var(--muted); }
+.pill:hover { border-color: var(--purple); }
+.pill .tick { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--muted); display: inline-grid; place-items: center; font-size: 11px; flex: none; background: #fff; }
+.pill[aria-pressed="true"] { background: var(--purple-soft); border-color: var(--purple); color: var(--purple-ink); font-weight: 600; }
+.pill[aria-pressed="true"] .tick { background: var(--purple); border-color: var(--purple); color: #fff; }
+.skills-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; font-size: .88rem; color: var(--muted); }
 
-/* role cards */
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 820px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 380px) { .cards { grid-template-columns: 1fr; } }
-.role-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 12px;
-  box-shadow: var(--shadow); cursor: pointer; display: flex; flex-direction: column; gap: 8px;
-}
-.role-card.is-selected { border: 2px solid var(--accent); padding: 11px 13px; background: var(--accent-soft); }
-.role-pick {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%;
-  background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
-}
-.role-name { font-weight: 700; font-size: 1.02rem; line-height: 1.25; }
-.role-state { flex: none; font-size: .78rem; font-weight: 700; border: 1px solid var(--muted); border-radius: 4px; padding: 0 6px; color: var(--muted); }
-.is-selected .role-state { border-color: var(--accent); color: var(--accent); }
-.role-nums { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.num {
-  background: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: var(--ink);
-  display: inline-flex; align-items: baseline; gap: 5px;
-}
-.num b { font-size: 1.5rem; color: var(--accent); font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.num span { font-size: .88rem; color: var(--muted); }
-.role-note { margin: 0; font-size: .82rem; color: var(--muted); }
+/* role match */
+.match-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 18px; align-items: start; }
+@media (max-width: 640px) { .match-wrap { grid-template-columns: minmax(0, 1fr); } }
+.roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.role-row { display: grid; grid-template-columns: 22px minmax(0, 1.7fr) minmax(0, 1.2fr) 3.4em; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; }
+.role-row.top { background: var(--purple-soft); }
+.role-row .rk { font-size: .85rem; color: var(--muted); text-align: center; }
+.role-row .nm { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-weight: 600; line-height: 1.25; }
+.role-row .nm small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.role-row .nm:hover { color: var(--purple-ink); text-decoration: underline; }
+.bar { height: 10px; border-radius: 999px; background: #ebe9f6; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--purple-2), var(--purple)); }
+.pct { background: none; border: 0; padding: 0; cursor: pointer; font-weight: 700; text-align: right; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; font-variant-numeric: tabular-nums; }
+.pct:hover { color: var(--purple-ink); text-decoration-color: currentColor; }
+.ring-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-align: center; }
+.ring-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.ring { display: block; margin: 4px auto; background: none; border: 0; padding: 0; cursor: pointer; }
+.ring svg { display: block; }
+.ring-note { font-size: .82rem; color: var(--muted); margin: 6px 0 0; }
+.prompt { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--soft); border: 1px dashed var(--purple-2); font-size: .92rem; }
 
-/* skills tables */
-.skills-head { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-bottom: 12px; }
-.compare-pick { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-.compare-pick label { font-weight: 600; font-size: .92rem; }
-select { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--muted); background: var(--surface); color: var(--ink); max-width: 100%; }
-.tables { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-.tables.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 900px) { .tables.two { grid-template-columns: minmax(0, 1fr); } }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; box-shadow: var(--shadow); min-width: 0; }
-.panel h3 { margin-top: 0; }
-.in-short { margin: 0 0 10px; padding: 8px 10px; background: var(--surface-2); border-radius: 6px; font-size: .95rem; }
+/* tables */
 table { border-collapse: collapse; width: 100%; }
-table.skills { table-layout: fixed; }
-table.skills col.c-num { width: 5.6em; }
-table.skills th, table.skills td { border-bottom: 1px solid var(--line); padding: 8px 6px; vertical-align: top; text-align: left; }
-table.skills thead th { font-size: .8rem; text-transform: none; color: var(--muted); border-bottom: 2px solid var(--ink); line-height: 1.25; }
-table.skills td.n, table.skills th.n { text-align: center; }
-.fam { font-weight: 700; display: block; }
-.wordings { list-style: none; margin: 4px 0 0; padding: 0; font-size: .84rem; color: var(--muted); }
-.wordings li { margin: 2px 0; }
-.wordings q { quotes: "\201C" "\201D"; }
-.wcount { font-size: .8rem; }
-.cell-btn {
-  min-width: 2.4em; min-height: 2.2em; border: 1px solid var(--accent); background: var(--surface); color: var(--accent);
-  border-radius: 6px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; font-size: 1rem;
+.tbl th, .tbl td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tbl thead th { font-size: .8rem; color: var(--muted); background: var(--soft); border-bottom: 1px solid var(--line); font-weight: 600; }
+.tbl tbody tr:last-child td, .tbl tbody tr:last-child th { border-bottom: 0; }
+.tag { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 9px; border-radius: 6px; white-space: nowrap; }
+.tag.have { background: var(--good-soft); color: var(--good); }
+.tag.dev { background: var(--high-soft); color: var(--high); }
+.tag.p-high { background: var(--high-soft); color: var(--high); }
+.tag.p-medium { background: var(--mid-soft); color: var(--mid); }
+.tag.p-low { background: var(--soft); color: var(--muted); }
+.tag.grey { background: var(--soft); color: var(--muted); }
+.asked small { display: block; color: var(--muted); font-size: .8rem; }
+.time { color: var(--muted); font-size: .9rem; }
+@media (max-width: 760px) {
+  .stack thead { display: none; }
+  .stack, .stack tbody, .stack tr, .stack td, .stack th { display: block; width: 100%; }
+  .stack tr { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+  .stack td, .stack th { border: 0; padding: 3px 0; }
+  .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: .82rem; font-weight: 600; }
 }
-.cell-btn:hover { background: var(--accent-soft); }
-td.req .cell-btn { background: var(--accent); color: var(--accent-ink); }
-.bar { display: block; height: 4px; margin: 5px auto 0; background: var(--line); border-radius: 2px; width: 80%; overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--bar); }
-.none { color: var(--muted); }
-.scope { font-size: .85rem; color: var(--muted); margin: 0 0 8px; }
 
-/* status labels: never colour alone */
-.st { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; font-weight: 700; border-radius: 4px; padding: 0 6px; border: 1px solid; white-space: nowrap; }
-.st.required { color: var(--accent); border-color: var(--accent); }
-.st.nice { color: var(--muted); border-color: var(--muted); border-style: dashed; }
-.st.unclear { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
-.tag { display: inline-block; font-size: .78rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; color: var(--muted); white-space: nowrap; }
-.tag.warn { border-color: var(--warn); color: var(--warn); }
+/* demand chart */
+.hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hbars li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) 3.4em; gap: 10px; align-items: center; }
+.hbars .nm { font-size: .92rem; line-height: 1.25; }
 
-/* flags */
-.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-.flag { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+/* industry heat table */
+.heat th, .heat td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: center; font-size: .88rem; }
+.heat th[scope="row"] { text-align: left; font-weight: 600; }
+.heat thead th { color: var(--muted); font-weight: 600; font-size: .8rem; vertical-align: bottom; }
+.cell { width: 100%; border: 0; border-radius: 8px; padding: 7px 4px; cursor: pointer; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cell small { display: block; font-weight: 400; font-size: .72rem; color: var(--muted); }
+.cell:hover { outline: 2px solid var(--purple); }
+
+/* companies */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.co-name { font-weight: 700; }
+.co-about { display: block; font-size: .8rem; color: var(--muted); font-weight: 400; max-width: 46ch; }
+.mini { display: inline-block; font-size: .78rem; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; margin: 2px 4px 2px 0; white-space: nowrap; }
+.match-pill { display: inline-flex; align-items: center; gap: 8px; min-width: 120px; }
+.match-pill .bar { flex: 1; height: 8px; }
+
+/* notes */
+details.more { border-top: 1px solid var(--line); padding: 10px 0; }
+details.more:first-of-type { border-top: 0; }
+details.more summary { cursor: pointer; font-weight: 700; }
+.flag { border-left: 4px solid var(--purple); padding: 6px 12px; margin: 10px 0; background: var(--soft); border-radius: 0 8px 8px 0; }
 .flag.conf-medium { border-left-style: dashed; }
 .flag.conf-low { border-left-style: dotted; }
-.flag-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 4px; }
-.flag h3 { margin: 0 0 4px; font-size: 1.05rem; }
-.flag p { margin: 0 0 8px; }
-.sure { font-size: .82rem; font-weight: 700; }
-.sure .dots { letter-spacing: 1px; }
-.items { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
-.item-btn {
-  display: block; width: 100%; text-align: left; background: var(--surface-2); border: 1px solid transparent;
-  border-radius: 6px; padding: 7px 10px; cursor: pointer;
-}
-.item-btn:hover { border-color: var(--accent); }
-.item-btn .idf { font-weight: 700; color: var(--accent); }
-.file { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; color: var(--muted); word-break: break-all; }
-.quote { display: block; font-style: italic; }
-.detail { display: block; font-size: .88rem; color: var(--muted); }
-
-/* prep plan */
-.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); }
-.plan-grid { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.plan-grid th, .plan-grid td { border: 1px solid var(--line); padding: 8px; vertical-align: top; text-align: left; }
-.plan-grid thead th { background: var(--surface-2); }
-.plan-grid td.proof { background: var(--accent-soft); }
-.plan-grid .ph { font-weight: 700; }
-.plan-grid .ml { display: none; font-weight: 700; font-size: .8rem; color: var(--muted); }
-@media (max-width: 760px) {
-  .plan-grid thead { display: none; }
-  .plan-grid, .plan-grid tbody, .plan-grid tr, .plan-grid th, .plan-grid td { display: block; width: 100%; }
-  .plan-grid tr { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
-  .plan-grid th, .plan-grid td { border: 0; border-bottom: 1px solid var(--line); }
-  .plan-grid th { background: var(--surface-2); }
-  .plan-grid .ml { display: block; }
-}
-.cv-note { border: 2px solid var(--warn); background: var(--warn-soft); border-radius: 8px; padding: 10px 14px; margin-top: 14px; }
-.left-out { margin: 10px 0 14px; padding-left: 20px; }
-.left-out li { margin-bottom: 4px; }
-
-/* how we decided */
-.how { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); }
-.how h3:first-child { margin-top: 0; }
+.flag p { margin: 2px 0 6px; font-size: .9rem; }
+.sure { font-size: .8rem; font-weight: 700; color: var(--muted); }
 .how ul { padding-left: 20px; }
-.how details { margin: 8px 0; }
-.how summary { cursor: pointer; font-weight: 600; }
-table.fams th, table.fams td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; vertical-align: top; font-size: .9rem; }
-.def { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 6px 0; }
-@media (max-width: 520px) { .def { grid-template-columns: 1fr; } }
-
-footer { padding: 24px 0 40px; color: var(--muted); font-size: .88rem; }
+.how li { margin-bottom: 6px; }
+footer { color: var(--muted); font-size: .85rem; margin-top: 24px; }
 
 /* drawer */
 dialog#drawer {
-  border: 0; padding: 0; margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(760px, 100%); max-width: 100%;
-  background: var(--bg); color: var(--ink); box-shadow: -4px 0 24px rgba(0,0,0,.25);
+  border: 0; padding: 0; margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(720px, 100%); max-width: 100%;
+  background: #fff; color: var(--ink); box-shadow: -6px 0 28px rgba(31, 29, 74, .25);
 }
-dialog#drawer::backdrop { background: rgba(0,0,0,.45); }
-.drawer-bar {
-  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 10px 16px;
-  background: var(--surface); border-bottom: 1px solid var(--line);
-}
-.drawer-bar .spacer { flex: 1; }
+dialog#drawer::backdrop { background: rgba(20, 18, 50, .45); }
+.drawer-bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.drawer-bar .sp { flex: 1; }
 .drawer-body { padding: 16px; }
-.drawer-body h2 { font-size: 1.3rem; }
+.drawer-body h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.drawer-body .sub { color: var(--muted); margin: 0 0 12px; }
 .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.entry {
-  display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line);
-  border-radius: 8px; padding: 10px 12px; cursor: pointer;
-}
-.entry:hover { border-color: var(--accent); }
-.entry .line1 { display: block; }
-.entry .idf { font-weight: 700; color: var(--accent); }
-.entry .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.jd-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0 14px; font-size: .95rem; }
-.jd-meta dt { color: var(--muted); }
-.jd-meta dd { margin: 0; }
-@media (max-width: 520px) { .jd-meta { grid-template-columns: 1fr; } .jd-meta dd { margin-bottom: 6px; } }
-.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
-.box.warn { border-color: var(--warn); background: var(--warn-soft); }
-table.jd-skills th, table.jd-skills td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; vertical-align: top; font-size: .92rem; }
-pre.original {
-  white-space: pre-wrap; word-wrap: break-word; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
-  padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; line-height: 1.5;
-}
-#load-error { margin: 24px 0; }
-@media (max-width: 520px) {
-  body { font-size: 15.5px; }
-  table.skills col.c-num { width: 3.9em; }
-  table.skills th, table.skills td { padding: 7px 3px; }
-  .panel { padding: 10px; }
-}
-@media print {
-  dialog, nav.jump, .controls, .filters { display: none !important; }
-}
+.entry { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.entry:hover { border-color: var(--purple); }
+.entry .l1 { display: block; }
+.entry .idf { font-weight: 700; color: var(--purple-ink); }
+.file { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; color: var(--muted); word-break: break-all; display: block; }
+.quote { display: block; font-style: italic; }
+.detail { display: block; font-size: .86rem; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; background: var(--soft); }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0 12px; font-size: .93rem; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; }
+@media (max-width: 520px) { .meta { grid-template-columns: 1fr; } .meta dd { margin-bottom: 6px; } }
+.jd-skills th, .jd-skills td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; font-size: .9rem; vertical-align: top; }
+pre.original { white-space: pre-wrap; word-wrap: break-word; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .83rem; }
+#load-error { margin: 24px; padding: 14px; border: 2px solid var(--mid); background: var(--mid-soft); border-radius: 10px; }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
+<div id="load-error" hidden><strong>The data did not load.</strong> Keep <code>index.html</code> and <code>data.js</code> in the same folder with exactly those names, then open <code>index.html</code> again.</div>
 
-<header class="site">
-  <div class="wrap">
-    <p class="eyebrow">Northgate School of Management · Placement preparation</p>
-    <h1>JD decoder</h1>
-    <p class="lede" id="lede">What recruiters ask for, role by role, from job descriptions for summer internships and management-trainee jobs. Built for first-year PGDM students graduating in 2028.</p>
-    <p class="invented"><strong>All data here is invented.</strong> The companies, jobs and pay are made up for a classroom exercise.</p>
-    <nav class="jump" aria-label="On this page">
-      <a href="#roles">Kinds of role</a>
-      <a href="#skills">Skills table</a>
-      <a href="#flags">Flags</a>
-      <a href="#plan">Analytics prep plan</a>
-      <a href="#how">How we decided</a>
+<div class="layout" id="app" hidden>
+  <aside class="sidebar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b9adff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z" fill="#8a7cee" stroke="#b9adff"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+      <div><strong>JD Decoder</strong><span>Decode Your Career Fit</span></div>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</a>
+      <a href="#skills"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>My Skills</a>
+      <a href="#match"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Role Match</a>
+      <a href="#gap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-5"/></svg>Skill Gap</a>
+      <a href="#insights"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Insights</a>
+      <a href="#companies"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Companies Hiring</a>
+      <a href="#notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Flags &amp; method</a>
     </nav>
-  </div>
-</header>
+    <div class="side-foot">
+      <p><strong>All data is invented</strong> for a classroom exercise.</p>
+      <p class="lbl"><span class="src jd">From the JDs</span> copied from the files</p>
+      <p class="lbl"><span class="src calc">Calculated</span> from your ticks and the JDs</p>
+      <p class="lbl"><span class="src ai">✦ AI suggestion</span> not in the JDs</p>
+    </div>
+  </aside>
 
-<main id="main" class="wrap">
-  <div id="load-error" class="box warn" hidden>
-    <strong>The data did not load.</strong> Keep <code>index.html</code> and <code>data.js</code> in the same folder, with exactly those names (lower case), and open <code>index.html</code> again.
-  </div>
+  <main>
+    <header class="top" id="overview">
+      <h1>Know your fit. Build your skills. Get placement-ready.</h1>
+      <p id="lede">Insights from 40 job descriptions to help you prepare for summer internships and management-trainee roles.</p>
+      <span class="invented"><strong>All data is invented.</strong> The companies, jobs and pay are made up for a classroom exercise.</span>
+    </header>
 
-  <div id="app" hidden>
-    <section class="block" aria-label="Filter">
-      <div class="controls">
-        <label class="switch">
-          <input type="checkbox" id="first-years" role="switch" checked>
-          <span class="track" aria-hidden="true"></span>
-          <span>Only roles open to first-years (2028 graduates)</span>
-          <span class="state" id="switch-state">On</span>
-        </label>
-        <span class="status" id="switch-status"></span>
-      </div>
-    </section>
+    <div class="grid kpis" id="kpis"></div>
 
-    <section class="block" id="roles" aria-labelledby="roles-h">
-      <h2 id="roles-h">Kinds of role</h2>
-      <p class="sub">Sorted by what each job involves, not by its title. Choose a card to see its skills table. Each number opens the JDs behind it.</p>
-      <div class="cards" id="role-cards"></div>
-    </section>
-
-    <section class="block" id="skills" aria-labelledby="skills-h">
-      <h2 id="skills-h">What recruiters ask for</h2>
-      <p class="sub">Each number counts job descriptions, not lines. Click a number to see the JDs and their exact wording. “Unclear” means the wording contradicts itself.</p>
-      <div class="skills-head">
-        <label class="switch">
-          <input type="checkbox" id="compare" role="switch">
-          <span class="track" aria-hidden="true"></span>
-          <span>Compare two kinds of role</span>
-          <span class="state" id="compare-state">Off</span>
-        </label>
-        <div class="compare-pick" id="compare-pick" hidden>
-          <label for="role-a">First</label>
-          <select id="role-a"></select>
-          <label for="role-b">Second</label>
-          <select id="role-b"></select>
+    <div class="grid two">
+      <section class="card" id="skills" aria-labelledby="skills-h">
+        <div class="card-head"><h2 id="skills-h">My skills</h2><span class="src calc">Your input</span></div>
+        <p class="sub">Tick the skills you could show in an interview. The list comes from the JDs, most asked-for first. Saved only in this browser.</p>
+        <div class="year">
+          <label for="year">I graduate in</label>
+          <select id="year"><option value="2028">2028 (first-year)</option><option value="2027">2027</option></select>
+          <span class="detail" id="year-note"></span>
         </div>
-      </div>
-      <div class="tables" id="tables"></div>
+        <div class="pills" id="pills" role="group" aria-label="Skills you have"></div>
+        <div class="skills-foot"><span id="ticked"></span><button class="btn" type="button" id="clear">Clear my ticks</button></div>
+      </section>
+
+      <section class="card" id="match" aria-labelledby="match-h">
+        <div class="card-head"><h2 id="match-h">My role match</h2><span class="src calc">Calculated</span></div>
+        <p class="sub" id="match-sub"></p>
+        <div id="match-body"></div>
+      </section>
+    </div>
+
+    <section class="card grid-gap" id="gap" style="margin-top:18px" aria-labelledby="gap-h">
+      <div class="card-head"><h2 id="gap-h">Skill gap</h2><span><span class="src jd">From the JDs</span> <span class="src calc">Calculated</span> <span class="src ai">✦ AI suggestion</span></span></div>
+      <div class="year"><label for="gap-role">Role</label><select id="gap-role"></select><span class="detail" id="gap-note"></span></div>
+      <div class="tabs" id="gap-tabs" role="group" aria-label="Show"></div>
+      <div id="gap-body"></div>
     </section>
 
-    <section class="block" id="flags" aria-labelledby="flags-h">
-      <h2 id="flags-h">Flags: things that look odd</h2>
-      <p class="sub">Each flag says which JDs it is about, why, and how sure we are. Flags cover every JD, whatever the first-years switch says.</p>
-      <div class="filters" id="flag-filters" role="group" aria-label="Filter flags by type"></div>
-      <div id="flag-list"></div>
+    <div class="grid halves" id="insights">
+      <section class="card" aria-labelledby="demand-h">
+        <div class="card-head"><h2 id="demand-h">Most in-demand skills</h2><span class="src jd">From the JDs</span></div>
+        <p class="sub" id="demand-sub"></p>
+        <ul class="hbars" id="demand"></ul>
+      </section>
+      <section class="card" aria-labelledby="ind-h">
+        <div class="card-head"><h2 id="ind-h">Skill demand by industry</h2><span class="src jd">From the JDs</span></div>
+        <p class="sub">Share of each industry’s JDs that require the skill. Darker means more often.</p>
+        <div style="overflow-x:auto" id="industry"></div>
+      </section>
+    </div>
+
+    <section class="card" id="companies" style="margin-top:18px" aria-labelledby="co-h">
+      <div class="card-head"><h2 id="co-h">Companies hiring</h2><span><span class="src jd">From the JDs</span> <span class="src calc">Your match</span></span></div>
+      <p class="sub" id="co-sub"></p>
+      <div class="filters" id="co-filters" role="group" aria-label="Filter by industry"></div>
+      <div id="co-body"></div>
     </section>
 
-    <section class="block" id="plan" aria-labelledby="plan-h">
-      <h2 id="plan-h">Prep plan for Analytics: December to March</h2>
-      <div class="plan" id="plan-body"></div>
+    <section class="card" id="notes" style="margin-top:18px" aria-labelledby="notes-h">
+      <div class="card-head"><h2 id="notes-h">Flags and how we decided</h2><span class="src jd">From the JDs</span></div>
+      <details class="more" id="flags"><summary id="flags-sum"></summary><div id="flag-list"></div></details>
+      <details class="more how" id="how"><summary>How we decided (and what to check yourself)</summary><div id="how-body"></div></details>
     </section>
 
-    <section class="block" id="how" aria-labelledby="how-h">
-      <h2 id="how-h">How we decided</h2>
-      <div class="how" id="how-body"></div>
-    </section>
-  </div>
-</main>
-
-<footer class="wrap">
-  <p>All data is invented, for a classroom exercise at Northgate School of Management. Every count rests on judgement calls described under <a href="#how">How we decided</a>; check them against the original files in the <code>jds</code> folder before relying on them.</p>
-</footer>
+    <footer>All data is invented, for a classroom exercise at Northgate School of Management. The percentages are a rough measure of skill overlap, not a prediction of getting a job. Check the JDs behind any number before you act on it.</footer>
+  </main>
+</div>
 
 <dialog id="drawer" aria-labelledby="drawer-title">
   <div class="drawer-bar">
-    <button class="btn" id="drawer-back" type="button" hidden>← Back</button>
-    <span class="spacer"></span>
-    <button class="btn" id="drawer-close" type="button">Close ✕</button>
+    <button class="btn" type="button" id="drawer-back" hidden>← Back</button>
+    <span class="sp"></span>
+    <button class="btn" type="button" id="drawer-close">Close ✕</button>
   </div>
   <div class="drawer-body" id="drawer-body"></div>
 </dialog>
@@ -380,587 +348,463 @@ pre.original {
 <script>
 (function () {
   'use strict';
-  var D = window.JD_DATA;
+  const D = window.JD_DATA;
   if (!D) { document.getElementById('load-error').hidden = false; return; }
   document.getElementById('app').hidden = false;
 
-  /* ------------------------------------------------------------ lookups */
-  function index(arr) { var o = {}; arr.forEach(function (x) { o[x.id] = x; }); return o; }
-  var JD = index(D.jds), FAM = index(D.families), ROLE = index(D.roles), SECTOR = index(D.sectors), FTYPE = index(D.flag_types);
-  var COUNTED = D.jds.filter(function (j) { return j.counted; });
-  var REPOSTS = D.jds.filter(function (j) { return !j.counted; });
-  var STATUS = {
-    required: { label: 'Required', mark: '●', col: 'Required' },
-    nice: { label: 'Nice to have', mark: '○', col: 'Nice to have' },
-    unclear: { label: 'Unclear', mark: '?', col: 'Unclear' }
+  /* ------------------------------------------------ lookups */
+  const by = arr => Object.fromEntries(arr.map(x => [x.id, x]));
+  const JD = by(D.jds), FAM = by(D.families), ROLE = by(D.roles), SECTOR = by(D.sectors), FTYPE = by(D.flag_types);
+  const COUNTED = D.jds.filter(j => j.counted);
+  const REPOSTS = D.jds.filter(j => !j.counted);
+  const COMPANIES = [...new Set(COUNTED.map(j => j.company))].sort();
+  const STATUS = { required: 'Required', nice: 'Nice to have', unclear: 'Unclear' };
+  const SURE = { high: '●●●', medium: '●●○', low: '●○○' };
+  const famsWith = (j, status) => {
+    const s = new Set();
+    j.skills.forEach(x => { if (x.status === status) x.families.forEach(f => s.add(f)); });
+    return [...s];
   };
-  var STATUSES = ['required', 'nice', 'unclear'];
-  var SURE = { high: '●●●', medium: '●●○', low: '●○○' };
-  var flagsByJD = {};
-  D.flags.forEach(function (f) {
-    f.items.forEach(function (it) { (flagsByJD[it.jd] = flagsByJD[it.jd] || []).push({ flag: f, item: it }); });
-  });
+  const REQ = {}, NICE = {}, UNCLEAR = {};
+  D.jds.forEach(j => { REQ[j.id] = famsWith(j, 'required'); NICE[j.id] = famsWith(j, 'nice'); UNCLEAR[j.id] = famsWith(j, 'unclear'); });
+  const eligibilityLine = j => { const m = j.text.match(/^- (Open to .+)$/m); return m ? m[1] : 'unclear'; };
+  const flagsByJD = {};
+  D.flags.forEach(f => f.items.forEach(it => (flagsByJD[it.jd] = flagsByJD[it.jd] || []).push({ flag: f, item: it })));
+  // how many counted JDs require each family (all years): used to order the tick list
+  const DEMAND = {};
+  COUNTED.forEach(j => REQ[j.id].forEach(f => { DEMAND[f] = (DEMAND[f] || 0) + 1; }));
 
-  var state = { firstYears: true, role: 'analytics', compare: false, roleB: 'strategy', flagType: 'all' };
+  /* AI suggestion: rough time to reach interview level, at 3-4 hours a week alongside coursework.
+     Not taken from the JDs. */
+  const TIME = {
+    excel: '3–4 weeks', sql: '4–6 weeks', python: '8–10 weeks', statistics: '4–6 weeks',
+    bi: '2–3 weeks', data: '6–8 weeks (one project)', communication: 'Ongoing practice',
+    slides: '2–3 weeks', problem: '4–6 weeks of case practice', negotiation: '3–4 weeks, then practice',
+    language: 'Months; depends on the language', travel: 'Not learnt: a choice you make',
+    crm: '1–2 weeks', consumer: 'About 4 weeks', research: '4–6 weeks (one small survey)',
+    digital: '3–4 weeks', modelling: '6–8 weeks', valuation: '4–6 weeks', accounting: '4–6 weeks',
+    supply: 'About 4 weeks', project: 'Ongoing: lead one project', teamwork: 'Ongoing',
+    ml: 'Several months', cfa: 'Years (exam route)'
+  };
 
-  /* ------------------------------------------------------------ helpers */
-  function h(tag, attrs) {
-    var el = document.createElement(tag);
-    if (attrs) Object.keys(attrs).forEach(function (k) {
-      var v = attrs[k];
-      if (v === null || v === undefined || v === false) return;
+  /* ------------------------------------------------ the student's profile */
+  const KEY = 'jd-decoder-profile-v1';
+  let profile = { year: 2028, skills: [] };
+  try {
+    const p = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (p && (p.year === 2027 || p.year === 2028) && Array.isArray(p.skills)) profile = { year: p.year, skills: p.skills.filter(f => FAM[f]) };
+  } catch (e) { /* storage blocked: start empty */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(profile)); } catch (e) { /* ignore */ } }
+  const state = { gapRole: null, gapTab: 'all', sector: 'all' };
+
+  /* ------------------------------------------------ the calculations */
+  const has = f => profile.skills.includes(f);
+  const openToMe = j => j.grad_year === profile.year;
+  const pool = role => COUNTED.filter(j => (!role || j.role === role) && openToMe(j));
+  function jdMatch(j) {
+    const r = REQ[j.id], got = r.filter(has);
+    return { frac: r.length ? got.length / r.length : 0, pct: r.length ? Math.round(100 * got.length / r.length) : 0, have: got, missing: r.filter(f => !has(f)), total: r.length };
+  }
+  function roleMatch(roleId) {
+    const js = pool(roleId);
+    if (!js.length) return null;
+    const avg = js.reduce((s, j) => s + jdMatch(j).frac, 0) / js.length;
+    return { avg, pct: Math.round(100 * avg), jds: js };
+  }
+  function readiness() {
+    const js = pool(); let tot = 0, got = 0;
+    js.forEach(j => { tot += REQ[j.id].length; got += REQ[j.id].filter(has).length; });
+    return { pct: tot ? Math.round(100 * got / tot) : 0, got, tot, jds: js };
+  }
+  function rankedRoles() {
+    return D.roles.map(r => ({ role: r, m: roleMatch(r.id) })).sort((a, b) =>
+      ((b.m ? b.m.avg : -1) - (a.m ? a.m.avg : -1)) ||
+      ((b.m ? b.m.jds.length : 0) - (a.m ? a.m.jds.length : 0)) ||
+      (D.roles.indexOf(a.role) - D.roles.indexOf(b.role)));
+  }
+
+  /* ------------------------------------------------ helpers */
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined || v === false) continue;
       if (k === 'onclick') el.addEventListener('click', v);
       else if (k === 'class') el.className = v;
       else el.setAttribute(k, v === true ? '' : v);
-    });
-    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    }
+    add(el, kids);
     return el;
   }
   function add(el, c) {
     if (c === null || c === undefined || c === false) return;
-    if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+    if (Array.isArray(c)) { c.forEach(x => add(el, x)); return; }
     el.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
   }
-  function $(id) { return document.getElementById(id); }
-  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
-  function q(text) { return '“' + text + '”'; }
-  function statusLabel(s) { return h('span', { class: 'st ' + s }, h('span', { 'aria-hidden': 'true' }, STATUS[s].mark), STATUS[s].label); }
-  function sureLabel(c) {
-    return h('span', { class: 'sure' }, 'How sure: ', c.charAt(0).toUpperCase() + c.slice(1), ' ',
-      h('span', { class: 'dots', 'aria-hidden': 'true' }, SURE[c]));
-  }
-  function byId(a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }
-  function jdChip(id) {
-    return h('button', { class: 'chip jd', type: 'button', title: JD[id].file, onclick: function () { openJD(id); } }, id);
-  }
-  function chips(ids) {
-    var out = [];
-    ids.forEach(function (id, i) { if (i) out.push(' '); out.push(jdChip(id)); });
-    return out;
-  }
-  function scopeWords() { return state.firstYears ? 'open to first-years' : 'for all graduating years'; }
+  const $ = id => document.getElementById(id);
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one + 's'));
+  const q = t => '“' + t + '”';
+  const famName = f => FAM[f].name;
+  const yearWord = () => profile.year === 2028 ? '2028 graduates (first-years)' : '2027 graduates';
+  const bar = pct => h('span', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: 'width:' + Math.max(0, Math.min(100, pct)) + '%' }));
+  const jdChip = id => h('button', { class: 'chip', type: 'button', title: JD[id].file, onclick: () => openJD(id) }, id);
+  const chips = ids => ids.flatMap((id, i) => i ? [' ', jdChip(id)] : [jdChip(id)]);
+  const anyTicks = () => profile.skills.length > 0;
 
-  /* ------------------------------------------------------------ counting */
-  function pool(roleId, firstYearsOnly) {
-    return COUNTED.filter(function (j) {
-      return j.role === roleId && (!firstYearsOnly || j.open_to_first_years);
-    });
-  }
-  // For a set of JDs: per family, the JDs behind each status, and per wording.
-  function tally(jds) {
-    var t = {};
-    jds.forEach(function (j) {
-      j.skills.forEach(function (s) {
-        s.families.forEach(function (fid) {
-          var row = t[fid] || (t[fid] = { required: [], nice: [], unclear: [], wordings: {}, order: [] });
-          var entry = { jd: j.id, quote: s.text, heading: s.heading, status: s.status, note: s.reason };
-          if (!row[s.status].some(function (e) { return e.jd === j.id; })) row[s.status].push(entry);
-          if (!row.wordings[s.text]) { row.wordings[s.text] = []; row.order.push(s.text); }
-          if (!row.wordings[s.text].some(function (e) { return e.jd === j.id; })) row.wordings[s.text].push(entry);
-        });
-      });
-    });
-    return t;
-  }
-  function sortedFamilies(t) {
-    return D.families.filter(function (f) { return t[f.id]; }).sort(function (a, b) {
-      var A = t[a.id], B = t[b.id];
-      return (B.required.length - A.required.length) || (B.nice.length - A.nice.length) ||
-        (B.unclear.length - A.unclear.length) || (D.families.indexOf(a) - D.families.indexOf(b));
-    });
-  }
-
-  /* ------------------------------------------------------------ drawer */
-  var drawer = $('drawer'), stack = [];
+  /* ------------------------------------------------ drawer: lists of JDs and single JDs */
+  const drawer = $('drawer');
+  let stack = [];
   function push(view) {
     stack.push(view); renderDrawer();
     if (!drawer.open) { if (drawer.showModal) drawer.showModal(); else drawer.setAttribute('open', ''); }
-    $('drawer-body').scrollTop = 0; drawer.scrollTop = 0;
+    drawer.scrollTop = 0;
   }
-  function openList(title, intro, entries) { push({ kind: 'list', title: title, intro: intro, entries: entries }); }
-  function openJD(id) { push({ kind: 'jd', id: id }); }
-  function openFlag(f) {
-    openList(f.title, f.reason, f.items.map(function (it) {
-      return { jd: it.jd, quotes: it.quotes, detail: it.detail };
-    }));
-  }
+  const openList = (title, intro, entries) => push({ kind: 'list', title, intro, entries });
+  const openJD = id => push({ kind: 'jd', id });
+  const openFlag = f => openList(f.title, f.reason, f.items.map(it => ({ jd: it.jd, quotes: it.quotes, detail: it.detail })));
   function closeDrawer() { if (drawer.close) drawer.close(); else drawer.removeAttribute('open'); stack = []; }
   $('drawer-close').addEventListener('click', closeDrawer);
-  $('drawer-back').addEventListener('click', function () { stack.pop(); renderDrawer(); });
-  drawer.addEventListener('close', function () { stack = []; });
-  drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
+  $('drawer-back').addEventListener('click', () => { stack.pop(); renderDrawer(); });
+  drawer.addEventListener('close', () => { stack = []; });
+  drawer.addEventListener('click', e => { if (e.target === drawer) closeDrawer(); });
 
   function renderDrawer() {
-    var body = $('drawer-body'), view = stack[stack.length - 1];
+    const body = $('drawer-body'), v = stack[stack.length - 1];
     $('drawer-back').hidden = stack.length < 2;
     body.replaceChildren();
-    if (!view) return;
-    if (view.kind === 'list') body.append(renderListView(view));
-    else body.append(renderJDView(JD[view.id]));
-    var t = $('drawer-title'); if (t) t.setAttribute('tabindex', '-1'), t.focus();
+    if (!v) return;
+    body.append(v.kind === 'list' ? listView(v) : jdView(JD[v.id]));
+    const t = $('drawer-title'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); }
   }
-
   function jdTags(j) {
-    var tags = [];
-    tags.push(h('span', { class: 'tag' }, ROLE[j.role].name));
-    tags.push(j.open_to_first_years ? h('span', { class: 'tag' }, 'Open to first-years (2028)') : h('span', { class: 'tag warn' }, '2027 graduates only'));
-    if (j.repost_of) tags.push(h('span', { class: 'tag warn' }, 'Repost of ' + j.repost_of + ': not counted'));
-    var fl = flagsByJD[j.id] || [];
-    if (fl.length) tags.push(h('span', { class: 'tag warn' }, '⚑ ' + plural(fl.length, 'flag')));
+    const tags = [h('span', { class: 'tag grey' }, ROLE[j.role].name)];
+    tags.push(openToMe(j) ? h('span', { class: 'tag have' }, 'Open to you') : h('span', { class: 'tag grey' }, 'Graduating ' + j.grad_year + ' only'));
+    if (j.repost_of) tags.push(h('span', { class: 'tag p-medium' }, 'Repost of ' + j.repost_of + ': not counted'));
+    const fl = flagsByJD[j.id] || [];
+    if (fl.length) tags.push(h('span', { class: 'tag p-medium' }, '⚑ ' + plural(fl.length, 'flag')));
+    if (anyTicks() && j.counted) tags.push(h('span', { class: 'tag dev', style: 'background:var(--purple-soft);color:var(--purple-ink)' }, 'Your match ' + jdMatch(j).pct + '%'));
     return tags;
   }
-
-  function renderListView(v) {
-    var frag = document.createDocumentFragment();
+  function listView(v) {
+    const frag = document.createDocumentFragment();
     frag.append(h('h2', { id: 'drawer-title' }, v.title));
     if (v.intro) frag.append(h('p', { class: 'sub' }, v.intro));
-    frag.append(h('p', { class: 'scope', 'data-check': 'drawer-count' }, plural(v.entries.length, 'JD', 'JDs') + '. Choose one to read it in full.'));
-    var ul = h('ul', { class: 'list' });
-    v.entries.forEach(function (e) {
-      var j = JD[e.jd];
-      var quotes = (e.quotes || (e.quote ? [e.quote] : [])).map(function (t) { return h('span', { class: 'quote' }, q(t)); });
-      ul.append(h('li', null, h('button', { class: 'entry', type: 'button', 'data-jd': j.id, onclick: function () { openJD(j.id); } },
-        h('span', { class: 'line1' }, h('span', { class: 'idf' }, j.id), ' · ', j.title, ' · ', j.company),
+    frag.append(h('p', { class: 'detail', 'data-check': 'drawer-count' }, plural(v.entries.length, 'JD', 'JDs') + '. Choose one to read it in full.'));
+    const ul = h('ul', { class: 'list' });
+    v.entries.forEach(e => {
+      const j = JD[e.jd];
+      const quotes = (e.quotes || (e.quote ? [e.quote] : [])).map(t => h('span', { class: 'quote' }, q(t)));
+      ul.append(h('li', null, h('button', { class: 'entry', type: 'button', 'data-jd': j.id, onclick: () => openJD(j.id) },
+        h('span', { class: 'l1' }, h('span', { class: 'idf' }, j.id), ' · ', j.title, ' · ', j.company),
         h('span', { class: 'file' }, j.file),
         quotes,
-        e.heading ? h('span', { class: 'detail' }, 'Under ', q(e.heading), ' ', statusLabel(e.status)) : null,
+        e.heading ? h('span', { class: 'detail' }, 'Under ', q(e.heading), ': ', STATUS[e.status]) : null,
         e.note ? h('span', { class: 'detail' }, e.note) : null,
         e.detail ? h('span', { class: 'detail' }, e.detail) : null,
-        h('span', { class: 'tags' }, jdTags(j))
-      )));
+        h('span', { class: 'tags' }, jdTags(j)))));
     });
     frag.append(ul);
     return frag;
   }
-
-  function renderJDView(j) {
-    var frag = document.createDocumentFragment();
+  function jdView(j) {
+    const frag = document.createDocumentFragment();
     frag.append(h('h2', { id: 'drawer-title' }, j.id + ' · ' + j.title));
     frag.append(h('p', { class: 'sub' }, j.company + ' · ' + j.city));
-    if (j.repost_of) frag.append(h('div', { class: 'box warn' },
-      h('strong', null, 'Repost. '), 'This file is identical to ', jdChip(j.repost_of),
-      ' apart from the posting date, so it is left out of every count.'));
-    var sec = SECTOR[j.sector];
-    frag.append(h('dl', { class: 'jd-meta' },
-      h('dt', null, 'File'), h('dd', null, h('span', { class: 'file' }, j.file), ' ',
-        h('a', { href: 'jds/' + encodeURIComponent(j.file), target: '_blank', rel: 'noopener' }, 'Open the original file')),
+    if (j.repost_of) frag.append(h('div', { class: 'box' }, h('strong', null, 'Repost. '), 'Identical to ', jdChip(j.repost_of), ' apart from the posting date, so it is left out of every count.'));
+    frag.append(h('dl', { class: 'meta' },
+      h('dt', null, 'File'), h('dd', null, h('span', { class: 'file' }, j.file), h('a', { href: 'jds/' + encodeURIComponent(j.file), target: '_blank', rel: 'noopener' }, 'Open the original file')),
       h('dt', null, 'Job type'), h('dd', null, j.job_type_raw),
-      h('dt', null, 'Open to'), h('dd', null, 'Students graduating in ' + j.grad_year + ' ',
-        j.open_to_first_years ? h('span', { class: 'tag' }, 'First-years can apply') : h('span', { class: 'tag warn' }, 'First-years cannot apply')),
+      h('dt', null, 'Eligibility'), h('dd', null, eligibilityLine(j)),
       h('dt', null, 'Pay'), h('dd', null, j.pay),
       h('dt', null, 'Posted'), h('dd', null, j.posted),
-      h('dt', null, 'Sector'), h('dd', null, sec.name, j.sector_best_guess ? ' (best guess)' : '', j.sector_note ? h('span', { class: 'detail' }, j.sector_note) : null)
-    ));
-    frag.append(h('div', { class: 'box' }, h('strong', null, 'Kind of role: ' + ROLE[j.role].name + '. '), j.role_reason));
-
-    var fl = flagsByJD[j.id] || [];
-    if (fl.length) {
-      frag.append(h('h3', null, 'Flags on this JD (' + fl.length + ')'));
-      var ul = h('ul', { class: 'items' });
-      fl.forEach(function (x) {
-        var others = x.flag.items.length;
-        ul.append(h('li', { class: 'box warn' },
-          h('div', { class: 'flag-top' }, h('span', { class: 'tag warn' }, '⚑ ' + FTYPE[x.flag.type].name), sureLabel(x.flag.confidence)),
-          h('strong', null, x.flag.title), h('span', { class: 'detail' }, x.flag.reason),
-          x.item.quotes.map(function (t) { return h('span', { class: 'quote' }, q(t)); }),
-          others > 1 ? h('button', { class: 'link', type: 'button', onclick: function () { openFlag(x.flag); } }, 'See all ' + others + ' JDs in this flag') : null
-        ));
-      });
-      frag.append(ul);
+      h('dt', null, 'Industry'), h('dd', null, SECTOR[j.sector].name + (j.sector_best_guess ? ' (best guess)' : ''))));
+    if (j.counted) {
+      const m = jdMatch(j);
+      frag.append(h('div', { class: 'box' }, h('strong', null, 'Your match: ' + m.pct + '%'), ' ',
+        h('span', { class: 'src calc' }, 'Calculated'),
+        h('span', { class: 'detail' }, 'You have ' + m.have.length + ' of the ' + plural(m.total, 'required skill') + '.' + (openToMe(j) ? '' : ' This JD is not open to ' + yearWord() + '.')),
+        m.have.length ? h('span', { class: 'detail' }, '✓ Have: ' + m.have.map(famName).join(', ')) : null,
+        m.missing.length ? h('span', { class: 'detail' }, '○ To develop: ' + m.missing.map(famName).join(', ')) : null));
     }
-
-    frag.append(h('h3', null, 'Skills asked for (' + j.skills.length + ' lines)'));
-    var tb = h('tbody');
-    j.skills.forEach(function (s) {
-      tb.append(h('tr', null,
-        h('td', null, q(s.text), s.combined ? h('span', { class: 'detail' }, 'One combined line, counted under ' + s.families.length + ' families.') : null),
-        h('td', null, q(s.heading)),
-        h('td', null, s.families.map(function (f) { return FAM[f].name; }).join('; ')),
-        h('td', null, statusLabel(s.status), s.reason ? h('span', { class: 'detail' }, s.reason) : null)
-      ));
-    });
+    frag.append(h('div', { class: 'box' }, h('strong', null, 'Kind of role: ' + ROLE[j.role].name + '. '), j.role_reason));
+    const fl = flagsByJD[j.id] || [];
+    if (fl.length) {
+      frag.append(h('h3', null, 'Flags on this JD'));
+      fl.forEach(x => frag.append(h('div', { class: 'flag conf-' + x.flag.confidence },
+        h('span', { class: 'sure' }, FTYPE[x.flag.type].name + ' · How sure: ' + x.flag.confidence + ' ' + SURE[x.flag.confidence]),
+        h('p', null, h('strong', null, x.flag.title), ' ', x.flag.reason),
+        x.flag.items.length > 1 ? h('button', { class: 'link', type: 'button', onclick: () => openFlag(x.flag) }, 'See all ' + x.flag.items.length + ' JDs in this flag') : null)));
+    }
+    frag.append(h('h3', null, 'Skills asked for'));
     frag.append(h('div', { style: 'overflow-x:auto' }, h('table', { class: 'jd-skills' },
-      h('thead', null, h('tr', null, h('th', null, 'Exact wording'), h('th', null, 'Heading'), h('th', null, 'Skill family'), h('th', null, 'Status'))),
-      tb)));
-    if (j.empty_sections.length) frag.append(h('p', { class: 'detail' },
-      'Empty section: ' + j.empty_sections.map(q).join(', ') + ' has no lines under it.'));
-
-    frag.append(h('h3', null, 'What you’d do'));
-    frag.append(h('ul', null, j.duties.map(function (d) { return h('li', null, d); })));
+      h('thead', null, h('tr', null, h('th', null, 'Exact wording'), h('th', null, 'Skill'), h('th', null, 'Status'))),
+      h('tbody', null, j.skills.map(s => h('tr', null,
+        h('td', null, q(s.text), s.reason ? h('span', { class: 'detail' }, s.reason) : null),
+        h('td', null, s.families.map(famName).join('; ')),
+        h('td', null, STATUS[s.status] + (s.families.every(has) ? ' · ✓ you have' : ''))))))));
     frag.append(h('h3', null, 'Full original text'));
     frag.append(h('pre', { class: 'original' }, j.text));
     return frag;
   }
 
-  /* ------------------------------------------------------------ header + switch */
-  function renderHeader() {
-    var lede = $('lede'), firstYear = COUNTED.filter(function (j) { return j.open_to_first_years; });
-    lede.replaceChildren(
-      'What recruiters ask for, role by role, from ',
-      h('button', { class: 'link', type: 'button', 'data-check': 'total', onclick: function () {
-        openList('All counted JDs', 'Every JD used in the counts. ' + REPOSTS.map(function (r) { return r.id; }).join(', ') +
-          ' is a repost and is not counted.', COUNTED.map(function (j) { return { jd: j.id }; }));
-      } }, plural(COUNTED.length, 'job description')),
-      ' for summer internships and management-trainee jobs (',
-      h('button', { class: 'link', type: 'button', onclick: function () { openFlag(D.flags.filter(function (f) { return f.type === 'duplicate'; })[0]); } },
-        plural(REPOSTS.length, 'repost') + ' not counted'),
-      '). Built for first-year PGDM students graduating in 2028: ',
-      h('button', { class: 'link', type: 'button', 'data-check': 'open-total', onclick: function () {
-        openList('JDs open to first-years', 'The details say “graduating in 2028”.', firstYear.map(function (j) { return { jd: j.id }; }));
-      } }, firstYear.length + ' of them are open to you'), '.');
-  }
-
-  function renderSwitch() {
-    var hidden = COUNTED.filter(function (j) { return !j.open_to_first_years; });
-    $('switch-state').textContent = state.firstYears ? 'On' : 'Off';
-    var btn = h('button', { class: 'link', type: 'button', 'data-check': 'hidden', onclick: function () {
-      openList('JDs open only to 2027 graduates', 'The details say “graduating in 2027”. These are full-time trainee jobs, so first-years cannot apply.',
-        hidden.map(function (j) { return { jd: j.id, detail: j.job_type_raw + '; graduating in ' + j.grad_year + '.' }; }));
-    } }, plural(hidden.length, 'JD', 'JDs'));
-    $('switch-status').replaceChildren.apply($('switch-status'), state.firstYears
-      ? ['Hiding ', btn, ' open only to 2027 graduates from the skills tables.']
-      : ['Showing all JDs, including ', btn, ' open only to 2027 graduates.']);
-  }
-  $('first-years').addEventListener('change', function (e) { state.firstYears = e.target.checked; renderSwitch(); renderTables(); });
-
-  /* ------------------------------------------------------------ role cards */
-  function selectRole(id) {
-    state.role = id;
-    if (state.roleB === id) state.roleB = D.roles.filter(function (r) { return r.id !== id; })[0].id;
-    renderRoles(); renderTables();
-  }
-  function renderRoles() {
-    var wrap = $('role-cards'); wrap.replaceChildren();
-    D.roles.forEach(function (r) {
-      var all = pool(r.id, false), open = pool(r.id, true);
-      var reposts = REPOSTS.filter(function (j) { return j.role === r.id; });
-      var sel = state.role === r.id;
-      var card = h('div', { class: 'role-card' + (sel ? ' is-selected' : ''), 'data-role': r.id },
-        h('button', { class: 'role-pick', type: 'button', 'aria-pressed': String(sel), onclick: function () { selectRole(r.id); } },
-          h('span', { class: 'role-name' }, r.name),
-          h('span', { class: 'role-state' }, sel ? '✓ Selected' : 'Select')),
-        h('div', { class: 'role-nums' },
-          h('button', { class: 'num', type: 'button', 'data-check': 'card-total:' + r.id,
-            'aria-label': plural(all.length, 'JD', 'JDs') + ' for ' + r.name + '. Show them.',
-            onclick: function () { openList(r.name + ': all JDs', 'Sorted into this kind of role by their duties.', all.map(function (j) { return { jd: j.id, detail: j.role_reason }; })); } },
-            h('b', null, all.length), h('span', null, all.length === 1 ? 'JD' : 'JDs')),
-          h('button', { class: 'num', type: 'button', 'data-check': 'card-open:' + r.id,
-            'aria-label': open.length + ' open to first-years. Show them.',
-            onclick: function () { openList(r.name + ': open to first-years', 'The details say “graduating in 2028”.', open.map(function (j) { return { jd: j.id, detail: j.job_type_raw + '.' }; })); } },
-            h('b', null, open.length), h('span', null, 'open to first-years'))),
-        reposts.length ? h('p', { class: 'role-note' }, '+ ', h('button', { class: 'link', type: 'button', onclick: function () {
-          openFlag(D.flags.filter(function (f) { return f.type === 'duplicate'; })[0]);
-        } }, plural(reposts.length, 'repost') + ' (' + reposts.map(function (x) { return x.id; }).join(', ') + ')'), ' not counted') : null
-      );
-      card.addEventListener('click', function (e) { if (!e.target.closest('button')) selectRole(r.id); });
-      wrap.append(card);
-    });
-  }
-
-  /* ------------------------------------------------------------ skills tables */
-  function renderTable(roleId) {
-    var r = ROLE[roleId], jds = pool(roleId, state.firstYears), t = tally(jds), fams = sortedFamilies(t), n = jds.length;
-    var panel = h('div', { class: 'panel', 'data-table-role': roleId });
-    panel.append(h('h3', null, r.name + ': what ',
-      h('button', { class: 'link', type: 'button', 'data-check': 'table-n:' + roleId, onclick: function () {
-        openList(r.name + ': JDs in this table', 'JDs ' + scopeWords() + '.', jds.map(function (j) { return { jd: j.id }; }));
-      } }, plural(n, 'JD', 'JDs')), ' ask for'));
-    panel.append(h('p', { class: 'scope' }, state.firstYears ? 'Only JDs open to first-years (2028 graduates).' : 'All graduating years.'));
-    if (!n) { panel.append(h('p', null, 'No JDs to show with this filter.')); return panel; }
-
-    function cellList(f, s) {
-      var e = t[f.id][s];
-      openList(r.name + ' · ' + f.name + ' · ' + STATUS[s].label,
-        plural(e.length, 'JD', 'JDs') + ' ' + scopeWords() + ' where a line in this family is ' + STATUS[s].label.toLowerCase() + '.', e);
-    }
-    // short conclusion: the most often required families
-    // the three highest counts, keeping ties so no family with the same count is left out
-    var reqFams = fams.filter(function (f) { return t[f.id].required.length; });
-    var cut = reqFams.length > 3 ? t[reqFams[2].id].required.length : 0;
-    var top = reqFams.filter(function (f) { return t[f.id].required.length >= cut; });
-    if (top.length) {
-      var parts = ['Most often required: '];
-      top.forEach(function (f, i) {
-        if (i) parts.push('; ');
-        parts.push(f.name + ' (');
-        parts.push(h('button', { class: 'link', type: 'button', 'data-check': 'top:' + roleId + ':' + f.id, onclick: function () { cellList(f, 'required'); } },
-          t[f.id].required.length + ' of ' + n));
-        parts.push(')');
-      });
-      parts.push('.');
-      panel.append(h('p', { class: 'in-short' }, parts));
-    }
-
-    var tbody = h('tbody');
-    fams.forEach(function (f) {
-      var row = t[f.id];
-      var words = h('ul', { class: 'wordings' });
-      row.order.forEach(function (w) {
-        var e = row.wordings[w];
-        words.append(h('li', null, h('q', null, w), ' ',
-          h('button', { class: 'link wcount', type: 'button', 'data-check': 'wording:' + roleId + ':' + f.id, 'data-wording': w,
-            'aria-label': plural(e.length, 'JD', 'JDs') + ' use this wording. Show them.',
-            onclick: function () { openList(q(w), r.name + ' JDs ' + scopeWords() + ' that use this exact wording.', e); } },
-            '(' + plural(e.length, 'JD', 'JDs') + ')')));
-      });
-      var cells = STATUSES.map(function (s) {
-        var c = row[s].length;
-        if (!c) return h('td', { class: 'n ' + (s === 'required' ? 'req' : '') }, h('span', { class: 'none', 'aria-hidden': 'true' }, '–'), h('span', { class: 'vh' }, 'none'));
-        return h('td', { class: 'n ' + (s === 'required' ? 'req' : '') },
-          h('button', { class: 'cell-btn', type: 'button', 'data-check': 'cell:' + roleId + ':' + f.id + ':' + s,
-            'aria-label': c + ' of ' + n + ' JDs: ' + f.name + ', ' + STATUS[s].label + '. Show them.',
-            onclick: function () { cellList(f, s); } }, c),
-          s === 'required' ? h('span', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: 'width:' + Math.round(100 * c / n) + '%' })) : null);
-      });
-      tbody.append(h('tr', { 'data-family': f.id }, h('th', { scope: 'row' }, h('span', { class: 'fam' }, f.name), words), cells));
-    });
-    panel.append(h('table', { class: 'skills' },
-      h('caption', { class: 'vh' }, r.name + ' skills: number of JDs that list each skill family as required, nice to have or unclear'),
-      h('colgroup', null, h('col'), h('col', { class: 'c-num' }), h('col', { class: 'c-num' }), h('col', { class: 'c-num' })),
-      h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Skill family and exact wording'),
-        h('th', { scope: 'col', class: 'n' }, '● Required'), h('th', { scope: 'col', class: 'n' }, '○ Nice to have'), h('th', { scope: 'col', class: 'n' }, '? Unclear'))),
-      tbody));
-    return panel;
-  }
-
-  function fillSelect(sel, value) {
-    sel.replaceChildren.apply(sel, D.roles.map(function (r) { return h('option', { value: r.id, selected: r.id === value }, r.name); }));
-    sel.value = value;
-  }
-  function renderTables() {
-    var box = $('tables'); box.replaceChildren();
-    $('compare-state').textContent = state.compare ? 'On' : 'Off';
-    $('compare-pick').hidden = !state.compare;
-    box.className = 'tables' + (state.compare ? ' two' : '');
-    box.append(renderTable(state.role));
-    if (state.compare) {
-      fillSelect($('role-a'), state.role); fillSelect($('role-b'), state.roleB);
-      box.append(renderTable(state.roleB));
-    }
-  }
-  $('compare').addEventListener('change', function (e) { state.compare = e.target.checked; renderTables(); });
-  $('role-a').addEventListener('change', function (e) { selectRole(e.target.value); });
-  $('role-b').addEventListener('change', function (e) {
-    state.roleB = e.target.value;
-    if (state.roleB === state.role) { selectRole(state.roleB); return; }
-    renderTables();
-  });
-
-  /* ------------------------------------------------------------ flags */
-  function renderFlags() {
-    var filters = $('flag-filters'); filters.replaceChildren();
-    var types = [{ id: 'all', name: 'All' }].concat(D.flag_types);
-    types.forEach(function (t) {
-      var fl = D.flags.filter(function (f) { return t.id === 'all' || f.type === t.id; });
-      if (!fl.length) return;
-      var ids = [];
-      fl.forEach(function (f) { f.items.forEach(function (it) { if (ids.indexOf(it.jd) < 0) ids.push(it.jd); }); });
-      var label = t.id === 'all' ? 'All ' + fl.length + ' flags' : t.name + ' \u00b7 ' + plural(ids.length, 'JD', 'JDs');
-      filters.append(h('button', { class: 'chip', type: 'button', 'aria-pressed': String(state.flagType === t.id), 'data-check': 'flag-type:' + t.id,
-        onclick: function () { state.flagType = t.id; renderFlags(); } }, label));
-    });
-    var list = $('flag-list'); list.replaceChildren();
-    D.flags.filter(function (f) { return state.flagType === 'all' || f.type === state.flagType; }).forEach(function (f) {
-      var items = h('ul', { class: 'items' });
-      f.items.forEach(function (it) {
-        var j = JD[it.jd];
-        items.append(h('li', null, h('button', { class: 'item-btn', type: 'button', 'data-jd': j.id, onclick: function () { openJD(j.id); } },
-          h('span', { class: 'idf' }, j.id), ' · ', h('span', { class: 'file' }, j.file),
-          it.quotes.map(function (t) { return h('span', { class: 'quote' }, q(t)); }),
-          h('span', { class: 'detail' }, it.detail))));
-      });
-      list.append(h('article', { class: 'flag conf-' + f.confidence, id: 'flag-' + f.id, 'data-flag': f.id },
-        h('div', { class: 'flag-top' }, h('span', { class: 'tag warn' }, '⚑ ' + FTYPE[f.type].name), sureLabel(f.confidence)),
-        h('h3', null, f.title),
-        h('p', null, f.reason),
-        items,
-        h('button', { class: 'btn', type: 'button', 'data-check': 'flag-n:' + f.id, onclick: function () { openFlag(f); } },
-          'Show ' + (f.items.length === 1 ? 'this JD' : 'these ' + f.items.length + ' JDs'))
-      ));
-    });
-  }
-
-  /* ------------------------------------------------------------ prep plan */
-  var PLAN = {
-    excel: {
-      months: [
-        'Lookups (XLOOKUP or INDEX-MATCH), filters and pivot tables, practised on a free public dataset with 10,000+ rows.',
-        'Cleaning a messy export: duplicates, blanks, split columns, dates. Write down each step you take.',
-        'A one-page summary built from pivot tables and charts that still works when new rows are added.',
-        'Timed practice: answer three business questions from a file you have not seen, in 30 minutes.'
-      ],
-      proof: 'A workbook that takes a raw file of 10,000+ rows, cleans it and answers three business questions with pivot tables, plus a short note of your steps.'
-    },
-    sql: {
-      months: [
-        'Set up a free database tool (for example SQLite) or use the college lab. Learn SELECT, WHERE and ORDER BY.',
-        'GROUP BY with COUNT, SUM and AVG, then JOINs across two or three tables (JD03 asks you to “pull and join data”).',
-        'Use SQL on your own project dataset, for example to find customers who stopped ordering.',
-        'Twenty interview-style questions against the clock, explaining each query out loud.'
-      ],
-      proof: 'Five to eight queries on a public orders dataset, each answering a business question, saved with its result and a one-line explanation.'
-    },
-    statistics: {
-      months: [
-        'Revise your business statistics course: averages, spread, distributions and sampling.',
-        'Hypothesis tests and p-values: run a t-test in Excel’s Analysis ToolPak and explain the result in plain words.',
-        'Simple and multiple regression in Excel: read the coefficients, R² and p-values.',
-        'Read an A/B test from start to finish: hypothesis, sample size, result and decision.'
-      ],
-      proof: 'A one-page write-up of an A/B test or a regression on public data: the question, the method, the result, what you would recommend and the limits.'
-    },
-    data: {
-      months: [
-        'Pick one public dataset (orders or customers) to use all term, and write three business questions about it.',
-        'Answer the first question in Excel, and note what the data can and cannot tell you.',
-        'Answer the other two with SQL and statistics, for example on churn or repeat purchases.',
-        'Turn it into five slides (question, method, finding, recommendation, limits) and present it to a friend in five minutes.'
-      ],
-      proof: 'The five-slide deck and the files behind it. Expect an interviewer to ask how you got each number.'
-    }
+  /* ------------------------------------------------ overview cards */
+  const ICONS = {
+    jds: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+    ind: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>',
+    roles: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+    co: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h17M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg>'
   };
-  var PLAN_ORDER = ['excel', 'sql', 'statistics', 'data'];
-  var MONTHS = ['December', 'January', 'February', 'March'];
-
-  function renderPlan() {
-    var body = $('plan-body'); body.replaceChildren();
-    var base = pool('analytics', true);
-    var benchmarkOut = base.filter(function (j) { return (flagsByJD[j.id] || []).some(function (x) { return x.flag.type === 'unrealistic'; }); });
-    var jds = base.filter(function (j) { return benchmarkOut.indexOf(j) < 0; });
-    var t = tally(jds);
-    var fams = PLAN_ORDER.filter(function (f) { return t[f] && t[f].required.length; });
-    var missing = Object.keys(t).filter(function (f) { return t[f].required.length && PLAN_ORDER.indexOf(f) < 0; });
-    var allTally = tally(base);
-
-    body.append(h('p', null, 'For a first-year aiming at an analytics summer internship, alongside coursework: about three to four hours a week. ',
-      'It uses only skills that are ', h('strong', null, 'required'), ' in the analytics JDs open to first-years: ',
-      chips(jds.map(function (j) { return j.id; })), '. If your placement calendar puts interviews earlier, move the “proof” pieces forward.'));
-
-    var py = allTally.python || { nice: [], unclear: [], required: [] };
-    var bi = allTally.bi || { nice: [], unclear: [], required: [] };
-    var left = h('ul', { class: 'left-out' },
-      benchmarkOut.map(function (j) {
-        return h('li', null, h('strong', null, 'Left out as a benchmark: '), jdChip(j.id),
-          '. It asks a summer intern for five years’ production experience, deployed machine-learning models and CFA Level II, which no first-year can show. Including it would make the plan look harder than the other JDs are. ',
-          h('button', { class: 'link', type: 'button', onclick: function () { openFlag(D.flags.filter(function (f) { return f.type === 'unrealistic'; })[0]); } }, 'See the flag'), '.');
-      }),
-      h('li', null, h('strong', null, 'Python is not in the plan: '), 'among these JDs it is only nice to have (',
-        chips(py.nice.filter(function (e) { return benchmarkOut.every(function (b) { return b.id !== e.jd; }); }).map(function (e) { return e.jd; })),
-        '). Learn it after the four skills below if you have time.'),
-      bi.unclear.length ? h('li', null, h('strong', null, 'Tableau is not in the plan: '), 'its only mention is unclear (',
-        chips(bi.unclear.map(function (e) { return e.jd; })), ', ', q(bi.unclear[0].quote), '). Ask the placement office what is expected.') : null,
-      h('li', null, h('strong', null, 'Not open to you: '), chips(pool('analytics', false).filter(function (j) { return !j.open_to_first_years; }).map(function (j) { return j.id; })),
-        ' are analytics jobs for 2027 graduates, so they are not used here.')
+  function kpi(key, icon, num, label, small, onclick) {
+    const ico = h('span', { class: 'ico', 'aria-hidden': 'true' }); ico.innerHTML = icon;
+    return h('button', { class: 'card kpi', type: 'button', 'data-check': 'kpi:' + key, onclick }, ico,
+      h('span', null, h('b', null, num), h('span', null, label), small ? h('small', null, small) : null));
+  }
+  function renderKPIs() {
+    const box = $('kpis'); box.replaceChildren();
+    box.append(
+      kpi('jds', ICONS.jds, D.jds.length, 'JDs analysed', COUNTED.length + ' unique (JD40 is a repost)', () =>
+        openList('All ' + D.jds.length + ' JDs', 'Every file in the jds folder. ' + REPOSTS.map(r => r.id + ' repeats ' + r.repost_of).join('; ') + ', so ' + COUNTED.length + ' are counted.', D.jds.map(j => ({ jd: j.id })))),
+      kpi('industries', ICONS.ind, D.sectors.length, 'Industries covered', D.sectors.map(s => s.name).join(' · '), () =>
+        openList('JDs by industry', 'Industry is set by company; Orbit Logistics is a best guess.', D.sectors.flatMap(s => COUNTED.filter(j => j.sector === s.id).map(j => ({ jd: j.id, detail: s.name }))))),
+      kpi('roles', ICONS.roles, D.roles.length, 'Job roles', 'Sorted by duties, not titles', () =>
+        openList('JDs by kind of role', 'Each JD is sorted by what its duties involve.', D.roles.flatMap(r => COUNTED.filter(j => j.role === r.id).map(j => ({ jd: j.id, detail: r.name + '. ' + j.role_reason }))))),
+      kpi('companies', ICONS.co, COMPANIES.length, 'Companies hiring', COUNTED.filter(openToMe).length + ' JDs open to ' + yearWord(), () =>
+        openList('JDs by company', COMPANIES.length + ' companies posted the ' + COUNTED.length + ' counted JDs.', COMPANIES.flatMap(c => COUNTED.filter(j => j.company === c).map(j => ({ jd: j.id, detail: c })))))
     );
-    body.append(left);
-
-    var thead = h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Skill'),
-      MONTHS.map(function (m) { return h('th', { scope: 'col' }, m); }), h('th', { scope: 'col' }, 'Proof you can show')));
-    var tbody = h('tbody');
-    fams.forEach(function (fid) {
-      var f = FAM[fid], req = t[fid].required, p = PLAN[fid];
-      tbody.append(h('tr', { 'data-plan': fid },
-        h('th', { scope: 'row' }, h('span', { class: 'ph' }, f.name), h('br'),
-          'Required in ', h('button', { class: 'link', type: 'button', 'data-check': 'plan:' + fid, onclick: function () {
-            openList('Analytics prep plan · ' + f.name, 'Analytics JDs open to first-years (JD16 left out) where this skill is required.', req);
-          } }, req.length + ' of ' + jds.length), ': ', chips(req.map(function (e) { return e.jd; }))),
-        p.months.map(function (txt, i) { return h('td', null, h('span', { class: 'ml' }, MONTHS[i]), txt); }),
-        h('td', { class: 'proof' }, h('strong', null, 'Proof you can show: '), p.proof)
-      ));
-    });
-    missing.forEach(function (fid) {
-      tbody.append(h('tr', null, h('th', { scope: 'row' }, FAM[fid].name), h('td', { colspan: '5' }, 'Required in these JDs, but no plan has been written for it yet.')));
-    });
-    body.append(h('div', { style: 'overflow-x:auto' }, h('table', { class: 'plan-grid' }, thead, tbody)));
-    body.append(h('div', { class: 'cv-note' }, h('strong', null, 'A note on your CV. '),
-      'Don’t put skills or experience on your CV that you can’t demonstrate in an interview. If you write “SQL”, expect to write a query on the spot; if you write “regression”, expect to explain one. The proof pieces above are what let you say it honestly.'));
   }
 
-  /* ------------------------------------------------------------ how we decided */
-  function renderHow() {
-    var body = $('how-body'); body.replaceChildren();
-    var unclearEntries = [];
-    COUNTED.forEach(function (j) { j.skills.forEach(function (s) { if (s.status === 'unclear') unclearEntries.push({ jd: j.id, quote: s.text, heading: s.heading, status: s.status, note: s.reason }); }); });
-    var titleFlag = D.flags.filter(function (f) { return f.type === 'title'; })[0];
-    var dupFlag = D.flags.filter(function (f) { return f.type === 'duplicate'; })[0];
-    var t = tally(COUNTED);
+  /* ------------------------------------------------ my skills */
+  function renderPills() {
+    const box = $('pills'); box.replaceChildren();
+    const order = D.families.slice().sort((a, b) => ((DEMAND[b.id] || 0) - (DEMAND[a.id] || 0)) || (D.families.indexOf(a) - D.families.indexOf(b)));
+    order.forEach(f => {
+      const btn = h('button', { class: 'pill', type: 'button', 'aria-pressed': String(has(f.id)), 'data-fam': f.id },
+        h('span', { class: 'tick', 'aria-hidden': 'true' }, has(f.id) ? '✓' : ''), f.name);
+      btn.addEventListener('click', () => {
+        profile.skills = has(f.id) ? profile.skills.filter(x => x !== f.id) : profile.skills.concat(f.id);
+        btn.setAttribute('aria-pressed', String(has(f.id)));
+        btn.querySelector('.tick').textContent = has(f.id) ? '✓' : '';
+        save(); renderDependent();
+      });
+      box.append(btn);
+    });
+  }
+  function renderTicked() {
+    $('ticked').textContent = 'You have ticked ' + profile.skills.length + ' of ' + D.families.length + ' skills.';
+    $('year').value = String(profile.year);
+    $('year-note').textContent = COUNTED.filter(openToMe).length + ' JDs are open to you.';
+  }
+  $('year').addEventListener('change', e => { profile.year = Number(e.target.value); state.gapRole = null; save(); renderAll(); });
+  $('clear').addEventListener('click', () => { profile.skills = []; save(); renderPills(); renderDependent(); });
 
-    add(body, [
-      h('h3', null, 'Kind of role: from the duties, not the title'),
-      h('p', null, 'We read the four lines under “What you’ll do”. In every JD all four come from one of six sets of duties, listed below, so each JD falls into one kind of role. ',
-        h('button', { class: 'link', type: 'button', onclick: function () { openFlag(titleFlag); } }, plural(titleFlag.items.length, 'title') + ' point the wrong way'),
-        '; each JD shows the reason for its kind of role.'),
-      D.roles.map(function (r) {
-        return h('details', null, h('summary', null, r.name + ' duties'),
-          h('ul', null, D.duty_sets[r.id].map(function (d) { return h('li', null, d); })));
-      }),
-
-      h('h3', null, 'Required or nice to have: the heading first, then the wording'),
-      h('div', { class: 'def' },
-        h('strong', null, '● Required headings'), h('span', null, D.heading_rules.required.map(q).join(', ')),
-        h('strong', null, '○ Nice-to-have headings'), h('span', null, D.heading_rules.nice.map(q).join(', '))),
-      h('p', null, 'Then we read each line. ',
-        h('button', { class: 'link', type: 'button', onclick: function () {
-          openList('Lines marked unclear', 'Lines whose wording contradicts itself.', unclearEntries);
-        } }, plural(unclearEntries.length, 'line') + ' contradict themselves'), ' and are marked unclear.'),
-
-      h('h3', null, 'What “unclear” means'),
-      h('p', null, 'The line says both “you must” and “it’s optional”, so we cannot tell what the recruiter wants. Rather than guess, we count it in its own Unclear column, not as Required or Nice to have. If one of these matters to you, ask the recruiter or the placement office.'),
-
-      h('h3', null, 'Counting'),
-      h('ul', null,
-        h('li', null, 'Every number counts JDs, not lines, and every number opens the JDs behind it, by id and file name.'),
-        h('li', null, 'JD16’s line “5+ years of hands-on experience with Python, SQL and Tableau in a production environment” names three tools, so it counts once under each of Python, SQL and BI tools. It is shown as one combined line.'),
-        h('li', null, h('strong', null, 'Duplicate rule: '), 'if two files are identical apart from the posting date, we count the earlier one and flag the later one as a repost. ',
-          h('button', { class: 'link', type: 'button', onclick: function () { openFlag(dupFlag); } }, dupFlag.title), ', so ',
-          plural(COUNTED.length, 'JD') + ' are counted from ' + D.jds.length + ' files.'),
-        h('li', null, '“Open to first-years” means the details say “graduating in 2028”. The switch at the top applies this to the skills tables; flags and role-card totals always cover every JD.')),
-
-      h('h3', null, 'Skill families'),
-      h('p', null, 'Different wordings for the same kind of skill are grouped into one family, but the original wording is always shown next to its count. Each count below is across all ' + COUNTED.length + ' counted JDs.'),
-      h('details', null, h('summary', null, 'Show every family and its exact wordings'),
-        h('div', { style: 'overflow-x:auto' }, h('table', { class: 'fams' },
-          h('thead', null, h('tr', null, h('th', null, 'Family'), h('th', null, 'Exact wordings found (JDs)'))),
-          h('tbody', null, D.families.filter(function (f) { return t[f.id]; }).map(function (f) {
-            return h('tr', null, h('th', { scope: 'row' }, f.name), h('td', null, h('ul', { class: 'wordings' }, t[f.id].order.map(function (w) {
-              var e = t[f.id].wordings[w];
-              return h('li', null, h('q', null, w), ' ', h('button', { class: 'link wcount', type: 'button', onclick: function () {
-                openList(q(w), 'All counted JDs that use this exact wording.', e);
-              } }, '(' + plural(e.length, 'JD', 'JDs') + ')'));
-            }))));
-          }))
-        ))),
-
-      h('h3', null, 'Sectors'),
-      h('ul', null, D.sectors.map(function (s) {
-        var cos = [];
-        COUNTED.forEach(function (j) { if (j.sector === s.id && cos.indexOf(j.company) < 0) cos.push(j.company); });
-        return h('li', null, h('strong', null, s.name + ': '), cos.map(function (c) {
-          var j = COUNTED.filter(function (x) { return x.company === c; })[0];
-          return c + (j.sector_best_guess ? ' (best guess)' : '');
-        }).join(', '));
-      })),
-      h('p', { class: 'detail' }, D.jds.filter(function (j) { return j.sector_note; }).map(function (j) { return j.company + ': ' + j.sector_note; })
-        .filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' ')),
-
-      h('h3', null, 'How sure we are about a flag'),
-      h('div', { class: 'def' },
-        h('strong', null, 'High ' + SURE.high), h('span', null, 'It is written in the JD and anyone can check it, for example the pay line or the graduating year.'),
-        h('strong', null, 'Medium ' + SURE.medium), h('span', null, 'A strong reading of the text, but there could be an innocent explanation. Worth asking the placement office.'),
-        h('strong', null, 'Low ' + SURE.low), h('span', null, 'Something looks a little off. A question to keep in mind, not a warning.')),
-
-      h('h3', null, 'Judgement calls you should check yourself'),
-      h('ul', null,
-        h('li', null, 'The kind of role is our reading of the duties.'),
-        h('li', null, 'Grouping wordings into families is a choice: “Advanced MS Excel” and “Comfort with large spreadsheets and pivot tables” may not mean the same level to a recruiter.'),
-        h('li', null, 'A heading is a weak signal. A skill marked “Required” here may still be negotiable, and a “nice to have” may matter in the interview.'),
-        h('li', null, 'The sector for Orbit Logistics is a best guess, and Pixelpay could be counted as financial services.'),
-        h('li', null, 'The “duties don’t fit the company” flags are hunches, not facts.'))
-    ]);
+  /* ------------------------------------------------ role match */
+  function breakdownForRole(r, m) {
+    openList(r.name + ': your match ' + m.pct + '%',
+      'The average of your match for each ' + r.name + ' JD open to ' + yearWord() + '. Each JD’s match is the share of its required skills you have ticked.',
+      m.jds.map(j => { const x = jdMatch(j); return { jd: j.id, detail: x.pct + '% · have ' + (x.have.map(famName).join(', ') || 'none') + ' · to develop ' + (x.missing.map(famName).join(', ') || 'none') }; }));
+  }
+  function renderMatch() {
+    const body = $('match-body'); body.replaceChildren();
+    const ranked = rankedRoles(), rd = readiness();
+    $('match-sub').textContent = 'How well your ticked skills cover what each kind of role requires, using the ' + COUNTED.filter(openToMe).length + ' JDs open to ' + yearWord() + '.';
+    if (!anyTicks()) body.append(h('p', { class: 'prompt' }, 'Tick the skills you have under ', h('a', { href: '#skills' }, 'My skills'), ' to see your match.'));
+    const ul = h('ol', { class: 'roles' });
+    ranked.forEach((x, i) => {
+      const top = anyTicks() && i === 0 && x.m && x.m.pct > 0;
+      const n = x.m ? x.m.jds.length : 0;
+      ul.append(h('li', { class: 'role-row' + (top ? ' top' : ''), 'data-role': x.role.id },
+        h('span', { class: 'rk', 'aria-hidden': 'true' }, top ? '★' : String(i + 1)),
+        h('button', { class: 'nm', type: 'button', title: 'Show this role in the skill gap', onclick: () => { state.gapRole = x.role.id; renderGap(); location.hash = 'gap'; } },
+          x.role.name, h('small', null, x.m ? 'based on ' + plural(n, 'JD', 'JDs') + ' open to you' : 'no JDs open to you')),
+        x.m ? bar(x.m.pct) : h('span'),
+        x.m ? h('button', { class: 'pct', type: 'button', 'data-check': 'role:' + x.role.id, 'aria-label': x.role.name + ' match ' + x.m.pct + ' percent. Show how it was worked out.', onclick: () => breakdownForRole(x.role, x.m) }, x.m.pct + '%') : h('span', { class: 'detail' }, '–')));
+    });
+    const C = 2 * Math.PI * 50, dash = (C * rd.pct / 100).toFixed(1);
+    const ring = h('button', { class: 'ring', type: 'button', 'data-check': 'readiness', 'aria-label': 'Readiness ' + rd.pct + ' percent. Show how it was worked out.',
+      onclick: () => openList('Your readiness: ' + rd.pct + '%',
+        'You have ' + rd.got + ' of the ' + rd.tot + ' required skills listed across the ' + rd.jds.length + ' JDs open to ' + yearWord() + ' (a skill required by five JDs counts five times).',
+        rd.jds.map(j => { const x = jdMatch(j); return { jd: j.id, detail: 'Have ' + x.have.length + ' of ' + x.total + ' required skills (' + x.pct + '%)' }; })) });
+    ring.innerHTML = '<svg width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a7cee"/><stop offset="1" stop-color="#4a3ab3"/></linearGradient></defs>' +
+      '<circle cx="60" cy="60" r="50" fill="none" stroke="#ebe9f6" stroke-width="12"/>' +
+      '<circle cx="60" cy="60" r="50" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + dash + ' ' + C.toFixed(1) + '" transform="rotate(-90 60 60)"/>' +
+      '<text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="#1b1c33" font-family="system-ui, sans-serif">' + rd.pct + '%</text></svg>';
+    body.append(h('div', { class: 'match-wrap' }, ul,
+      h('div', { class: 'ring-card' }, h('h3', null, 'Overall readiness'), ring,
+        h('p', { class: 'ring-note' }, 'Share of the required skills across all ' + rd.jds.length + ' JDs open to you that you have ticked. A rough measure, not a verdict.'))));
   }
 
-  /* ------------------------------------------------------------ go */
-  renderHeader(); renderSwitch(); renderRoles(); renderTables(); renderFlags(); renderPlan(); renderHow();
+  /* ------------------------------------------------ skill gap */
+  function gapRole() {
+    if (state.gapRole) return state.gapRole;
+    const r = rankedRoles()[0];
+    return r && r.m ? r.role.id : D.roles[0].id;
+  }
+  function gapRows(roleId) {
+    const js = pool(roleId), N = js.length, rows = {};
+    js.forEach(j => ['required', 'nice', 'unclear'].forEach(st => {
+      const fams = st === 'required' ? REQ[j.id] : st === 'nice' ? NICE[j.id] : UNCLEAR[j.id];
+      fams.forEach(f => {
+        const row = rows[f] || (rows[f] = { fam: f, required: [], nice: [], unclear: [] });
+        const line = j.skills.find(s => s.status === st && s.families.includes(f));
+        row[st].push({ jd: j.id, quote: line.text, heading: line.heading, status: st, note: line.reason });
+      });
+    }));
+    const out = Object.values(rows).map(r => {
+      const have = has(r.fam);
+      const priority = have ? null : (r.required.length && r.required.length / N >= 0.5) ? 'High' : r.required.length ? 'Medium' : 'Low';
+      return Object.assign(r, { have, priority });
+    });
+    const P = { High: 0, Medium: 1, Low: 2 };
+    out.sort((a, b) => (a.have - b.have) || ((P[a.priority] ?? 3) - (P[b.priority] ?? 3)) ||
+      (b.required.length - a.required.length) || (b.nice.length - a.nice.length) || (D.families.findIndex(f => f.id === a.fam) - D.families.findIndex(f => f.id === b.fam)));
+    return { rows: out, N, js };
+  }
+  function renderGap() {
+    const roleId = gapRole(), sel = $('gap-role');
+    sel.replaceChildren(...D.roles.map(r => h('option', { value: r.id, selected: r.id === roleId }, r.name)));
+    sel.value = roleId;
+    const { rows, N, js } = gapRows(roleId), r = ROLE[roleId];
+    $('gap-note').replaceChildren('Based on ', h('button', { class: 'link', type: 'button', 'data-check': 'gap-n', onclick: () =>
+      openList(r.name + ': JDs open to you', 'The JDs this skill gap is based on.', js.map(j => ({ jd: j.id }))) }, plural(N, 'JD', 'JDs')), ' open to ' + yearWord() + (state.gapRole ? '.' : ' (your best-matched role).'));
+    const dev = rows.filter(x => !x.have), have = rows.filter(x => x.have);
+    const tabs = $('gap-tabs'); tabs.replaceChildren();
+    [['all', 'All skills', rows.length], ['dev', 'To develop', dev.length], ['have', 'You have', have.length]].forEach(([id, label, n]) =>
+      tabs.append(h('button', { class: 'tab', type: 'button', 'aria-pressed': String(state.gapTab === id), onclick: () => { state.gapTab = id; renderGap(); } }, label + ' (' + n + ')')));
+    const shown = state.gapTab === 'dev' ? dev : state.gapTab === 'have' ? have : rows;
+    const body = $('gap-body'); body.replaceChildren();
+    if (!N) { body.append(h('p', { class: 'prompt' }, 'No ' + r.name + ' JDs are open to ' + yearWord() + '.')); return; }
+    if (!shown.length) { body.append(h('p', { class: 'prompt' }, state.gapTab === 'have' ? 'You haven’t ticked any of these skills yet.' : 'Nothing left to develop for this role.')); return; }
+    const listBtn = (row, st, key) => h('button', { class: 'link', type: 'button', 'data-check': key, onclick: () =>
+      openList(r.name + ' · ' + famName(row.fam) + ' · ' + STATUS[st], 'JDs open to ' + yearWord() + ' where this skill is ' + STATUS[st].toLowerCase() + ', with the exact wording.', row[st]) },
+      row[st].length + ' of ' + N + ' JDs');
+    body.append(h('table', { class: 'tbl stack' },
+      h('thead', null, h('tr', null, h('th', null, 'Skill'), h('th', null, 'Asked for in'), h('th', null, 'Status'), h('th', null, 'Priority'), h('th', null, 'Time to learn ✦'))),
+      h('tbody', null, shown.map(row => h('tr', { 'data-gap': row.fam },
+        h('th', { scope: 'row' }, famName(row.fam)),
+        h('td', { class: 'asked', 'data-label': 'Asked for in' },
+          row.required.length ? [listBtn(row, 'required', 'gap:' + row.fam + ':required'), ' required'] : null,
+          row.nice.length ? h('small', null, listBtn(row, 'nice', 'gap:' + row.fam + ':nice'), ' nice to have') : null,
+          row.unclear.length ? h('small', null, listBtn(row, 'unclear', 'gap:' + row.fam + ':unclear'), ' unclear wording') : null),
+        h('td', { 'data-label': 'Status' }, row.have ? h('span', { class: 'tag have' }, '✓ Have') : h('span', { class: 'tag dev' }, '○ To develop')),
+        h('td', { 'data-label': 'Priority' }, row.priority ? h('span', { class: 'tag p-' + row.priority.toLowerCase() }, row.priority) : h('span', { class: 'detail' }, '–')),
+        h('td', { class: 'time', 'data-label': 'Time to learn (AI suggestion)' }, TIME[row.fam] || '–'))))));
+    body.append(h('p', { class: 'detail', style: 'margin-top:10px' },
+      'Priority (calculated): High = required in at least half of these JDs; Medium = required in fewer; Low = only nice to have or unclear. ',
+      'Time to learn is an AI suggestion, not from the JDs: a rough guide at 3–4 hours a week alongside coursework. ',
+      'Only tick or list on your CV what you could show in an interview.'));
+  }
+  $('gap-role').addEventListener('change', e => { state.gapRole = e.target.value; renderGap(); });
+
+  /* ------------------------------------------------ insights */
+  function requiredEntries(jds, f) {
+    return jds.filter(j => REQ[j.id].includes(f)).map(j => {
+      const line = j.skills.find(s => s.status === 'required' && s.families.includes(f));
+      return { jd: j.id, quote: line.text, heading: line.heading, status: 'required' };
+    });
+  }
+  function renderDemand() {
+    const N = COUNTED.length;
+    $('demand-sub').textContent = 'Share of all ' + N + ' JDs that list each skill as required.';
+    const top = D.families.filter(f => DEMAND[f.id]).sort((a, b) => (DEMAND[b.id] - DEMAND[a.id]) || (D.families.indexOf(a) - D.families.indexOf(b))).slice(0, 8);
+    const ul = $('demand'); ul.replaceChildren();
+    top.forEach(f => {
+      const n = DEMAND[f.id], pct = Math.round(100 * n / N);
+      ul.append(h('li', null, h('span', { class: 'nm' }, f.name, has(f.id) ? ' ✓' : ''), bar(pct),
+        h('button', { class: 'pct', type: 'button', 'data-check': 'demand:' + f.id, title: n + ' of ' + N + ' JDs',
+          onclick: () => openList(f.name + ': required in ' + n + ' of ' + N + ' JDs', 'Every counted JD that lists this skill as required, with the exact wording.', requiredEntries(COUNTED, f.id)) }, pct + '%')));
+    });
+  }
+  function heat(pct) {
+    const a = [246, 245, 253], b = [179, 168, 240], t = pct / 100;
+    return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+  }
+  function renderIndustry() {
+    const top = D.families.filter(f => DEMAND[f.id]).sort((a, b) => (DEMAND[b.id] - DEMAND[a.id]) || (D.families.indexOf(a) - D.families.indexOf(b))).slice(0, 6);
+    const bySector = Object.fromEntries(D.sectors.map(s => [s.id, COUNTED.filter(j => j.sector === s.id)]));
+    $('industry').replaceChildren(h('table', { class: 'heat' },
+      h('thead', null, h('tr', null, h('th', null, h('span', { class: 'vh' }, 'Skill')),
+        D.sectors.map(s => h('th', { scope: 'col' }, s.name, h('br'), h('button', { class: 'link', type: 'button', 'data-check': 'sector-n:' + s.id, onclick: () =>
+          openList(s.name + ': ' + bySector[s.id].length + ' JDs', 'Counted JDs from companies in this industry.', bySector[s.id].map(j => ({ jd: j.id, detail: j.company }))) }, plural(bySector[s.id].length, 'JD', 'JDs')))))),
+      h('tbody', null, top.map(f => h('tr', null, h('th', { scope: 'row' }, f.name),
+        D.sectors.map(s => {
+          const js = bySector[s.id], e = requiredEntries(js, f.id), pct = js.length ? Math.round(100 * e.length / js.length) : 0;
+          return h('td', null, h('button', { class: 'cell', type: 'button', style: 'background:' + heat(pct), 'data-check': 'heat:' + f.id + ':' + s.id,
+            'aria-label': f.name + ' in ' + s.name + ': ' + pct + ' percent, ' + e.length + ' of ' + js.length + ' JDs. Show them.',
+            onclick: () => openList(f.name + ' · ' + s.name, e.length + ' of ' + js.length + ' ' + s.name + ' JDs list this skill as required.', e) },
+            pct + '%', h('small', null, e.length + '/' + js.length)));
+        }))))));
+  }
+
+  /* ------------------------------------------------ companies */
+  function renderCompanies() {
+    const filters = $('co-filters'); filters.replaceChildren();
+    [{ id: 'all', name: 'All industries' }].concat(D.sectors).forEach(s =>
+      filters.append(h('button', { class: 'tab', type: 'button', 'aria-pressed': String(state.sector === s.id), onclick: () => { state.sector = s.id; renderCompanies(); } }, s.name)));
+    const rows = COMPANIES.map(c => {
+      const js = COUNTED.filter(j => j.company === c), mine = js.filter(openToMe);
+      const best = mine.length ? Math.max(...mine.map(j => jdMatch(j).pct)) : null;
+      return { c, js, mine, best, sector: js[0].sector };
+    }).filter(r => state.sector === 'all' || r.sector === state.sector);
+    if (anyTicks()) rows.sort((a, b) => ((b.best ?? -1) - (a.best ?? -1)) || a.c.localeCompare(b.c));
+    $('co-sub').textContent = COMPANIES.length + ' companies posted the ' + COUNTED.length + ' counted JDs. ' + (anyTicks() ? 'Sorted by your best match among the JDs open to you.' : 'Tick your skills to see your best match at each.');
+    const body = $('co-body'); body.replaceChildren();
+    body.append(h('table', { class: 'tbl stack' },
+      h('thead', null, h('tr', null, h('th', null, 'Company'), h('th', null, 'Industry'), h('th', null, 'Roles (JDs)'), h('th', null, 'Eligibility'), h('th', null, 'Your best match'))),
+      h('tbody', null, rows.map(r => {
+        const roles = [...new Set(r.js.map(j => j.role))];
+        const years = [...new Set(r.js.map(j => j.grad_year))].sort();
+        return h('tr', { 'data-company': r.c },
+          h('th', { scope: 'row' }, h('span', { class: 'co-name' }, r.c)),
+          h('td', { 'data-label': 'Industry' }, SECTOR[r.sector].name, r.js[0].sector_best_guess ? ' (best guess)' : ''),
+          h('td', { 'data-label': 'Roles' }, roles.map(ro => h('span', { class: 'mini' }, ROLE[ro].name)), h('br'),
+            h('button', { class: 'link', type: 'button', 'data-check': 'co-n:' + r.c, onclick: () =>
+              openList(r.c + ': ' + plural(r.js.length, 'JD', 'JDs'), r.js[0].about, r.js.map(j => ({ jd: j.id, detail: ROLE[j.role].name + ' · ' + eligibilityLine(j) }))) }, plural(r.js.length, 'JD', 'JDs'))),
+          h('td', { 'data-label': 'Eligibility' }, 'PGDM/MBA, graduating ' + years.join(' or '), h('br'),
+            h('span', { class: 'detail' }, r.mine.length ? plural(r.mine.length, 'JD', 'JDs') + ' open to you' : 'None open to you')),
+          h('td', { 'data-label': 'Your best match' }, r.best === null ? h('span', { class: 'detail' }, 'Not open to ' + yearWord())
+            : !anyTicks() ? h('span', { class: 'detail' }, 'Tick your skills') :
+            h('span', { class: 'match-pill' }, bar(r.best), h('button', { class: 'pct', type: 'button', 'data-check': 'co-best:' + r.c, onclick: () =>
+              openList(r.c + ': your match', 'Your match for each of its JDs open to ' + yearWord() + '.', r.mine.map(j => { const x = jdMatch(j); return { jd: j.id, detail: x.pct + '% · to develop: ' + (x.missing.map(famName).join(', ') || 'nothing') }; })) }, r.best + '%'))));
+      }))));
+  }
+
+  /* ------------------------------------------------ flags and method */
+  function renderNotes() {
+    $('flags-sum').textContent = 'Flags: ' + D.flags.length + ' things that look odd in the JDs';
+    const list = $('flag-list'); list.replaceChildren();
+    D.flags.forEach(f => list.append(h('div', { class: 'flag conf-' + f.confidence, 'data-flag': f.id },
+      h('span', { class: 'sure' }, FTYPE[f.type].name + ' · How sure: ' + f.confidence + ' ' + SURE[f.confidence]),
+      h('p', null, h('strong', null, f.title + '. '), f.reason),
+      chips([...new Set(f.items.map(i => i.jd))]), ' ',
+      h('button', { class: 'link', type: 'button', 'data-check': 'flag:' + f.id, onclick: () => openFlag(f) }, 'Show ' + (f.items.length === 1 ? 'the JD' : 'all ' + f.items.length + ' JDs')))));
+    const unclear = [];
+    COUNTED.forEach(j => j.skills.forEach(s => { if (s.status === 'unclear') unclear.push({ jd: j.id, quote: s.text, heading: s.heading, status: s.status, note: s.reason }); }));
+    const titleFlag = D.flags.find(f => f.type === 'title'), dup = D.flags.find(f => f.type === 'duplicate');
+    $('how-body').replaceChildren(h('ul', null,
+      h('li', null, h('strong', null, 'Kind of role: '), 'decided from each JD’s four duties, not its title. ', h('button', { class: 'link', type: 'button', onclick: () => openFlag(titleFlag) }, plural(titleFlag.items.length, 'title') + ' point the wrong way'), '.'),
+      h('li', null, h('strong', null, 'Required or nice to have: '), 'from the heading a line sits under. Required: ' + D.heading_rules.required.map(q).join(', ') + '. Nice to have: ' + D.heading_rules.nice.map(q).join(', ') + '. ',
+        h('button', { class: 'link', type: 'button', onclick: () => openList('Lines marked unclear', 'Their wording contradicts itself, so they count as neither required nor nice to have.', unclear) }, plural(unclear.length, 'line') + ' contradict themselves'), ' and are marked unclear.'),
+      h('li', null, h('strong', null, 'Skills: '), 'different wordings are grouped into ' + D.families.length + ' skills (for example “Advanced MS Excel” and “Comfort with large spreadsheets” both count as Excel). Open any JD to see its exact wording.'),
+      h('li', null, h('strong', null, 'Duplicates: '), h('button', { class: 'link', type: 'button', onclick: () => openFlag(dup) }, dup.title), ', so ' + COUNTED.length + ' of the ' + D.jds.length + ' JDs are counted.'),
+      h('li', null, h('strong', null, 'Your match for a JD = '), 'the required skills you ticked ÷ the skills that JD requires. ', h('strong', null, 'Role match'), ' = the average over that role’s JDs open to you. ', h('strong', null, 'Readiness'), ' = the required skills you have across all JDs open to you, counted every time a JD asks. Nice-to-have and unclear skills don’t change the percentages.'),
+      h('li', null, h('strong', null, 'Labels: '), h('span', { class: 'src jd' }, 'From the JDs'), ' copied from the files; ', h('span', { class: 'src calc' }, 'Calculated'), ' worked out from your ticks and the JDs; ', h('span', { class: 'src ai' }, '✦ AI suggestion'), ' written by Claude, not in the JDs (time to learn).'),
+      h('li', null, h('strong', null, 'Check these yourself: '), 'the kind of role, the skill groupings and the required/nice split are judgement calls. A percentage is a rough measure of overlap, not your chance of getting a job.')));
+  }
+
+  /* ------------------------------------------------ go */
+  function renderDependent() { renderTicked(); renderKPIs(); renderMatch(); renderGap(); renderDemand(); renderCompanies(); }
+  function renderAll() { renderPills(); renderDependent(); renderIndustry(); renderNotes(); }
+  renderAll();
+
+  // highlight the sidebar link for the section in view
+  const links = [...document.querySelectorAll('.nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll() {
+    let cur = 0;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
 </script>
 </body>
