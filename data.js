@@ -116,99 +116,145 @@ window.JD_DATA = {
  "families": [
   {
    "id": "excel",
-   "name": "Excel and spreadsheets"
+   "name": "Excel and spreadsheets",
+   "category": "tools"
   },
   {
    "id": "sql",
-   "name": "SQL"
+   "name": "SQL",
+   "category": "tools"
   },
   {
    "id": "python",
-   "name": "Python"
+   "name": "Python",
+   "category": "tools"
   },
   {
    "id": "statistics",
-   "name": "Statistics"
+   "name": "Statistics",
+   "category": "technical"
   },
   {
    "id": "bi",
-   "name": "BI tools (Tableau, Power BI)"
+   "name": "BI tools (Tableau, Power BI)",
+   "category": "tools"
   },
   {
    "id": "data",
-   "name": "Data analysis"
+   "name": "Data analysis",
+   "category": "technical"
   },
   {
    "id": "communication",
-   "name": "Communication"
+   "name": "Communication",
+   "category": "soft"
   },
   {
    "id": "slides",
-   "name": "PowerPoint and slides"
+   "name": "PowerPoint and slides",
+   "category": "tools"
   },
   {
    "id": "problem",
-   "name": "Structured or hypothesis-driven problem solving"
+   "name": "Structured or hypothesis-driven problem solving",
+   "category": "soft"
   },
   {
    "id": "negotiation",
-   "name": "Negotiation"
+   "name": "Negotiation",
+   "category": "soft"
   },
   {
    "id": "language",
-   "name": "Regional language"
+   "name": "Regional language",
+   "category": "soft"
   },
   {
    "id": "travel",
-   "name": "Travel and relocation"
+   "name": "Travel and relocation",
+   "category": "soft"
   },
   {
    "id": "crm",
-   "name": "CRM (including Salesforce)"
+   "name": "CRM (including Salesforce)",
+   "category": "tools"
   },
   {
    "id": "consumer",
-   "name": "Consumer insight"
+   "name": "Consumer insight",
+   "category": "functional"
   },
   {
    "id": "research",
-   "name": "Market research"
+   "name": "Market research",
+   "category": "functional"
   },
   {
    "id": "digital",
-   "name": "Digital and social media marketing"
+   "name": "Digital and social media marketing",
+   "category": "functional"
   },
   {
    "id": "modelling",
-   "name": "Financial modelling (including three-statement)"
+   "name": "Financial modelling (including three-statement)",
+   "category": "technical"
   },
   {
    "id": "valuation",
-   "name": "Valuation"
+   "name": "Valuation",
+   "category": "technical"
   },
   {
    "id": "accounting",
-   "name": "Financial statements and accounting"
+   "name": "Financial statements and accounting",
+   "category": "functional"
   },
   {
    "id": "supply",
-   "name": "Supply chain and logistics knowledge"
+   "name": "Supply chain and logistics knowledge",
+   "category": "functional"
   },
   {
    "id": "project",
-   "name": "Project management"
+   "name": "Project management",
+   "category": "functional"
   },
   {
    "id": "teamwork",
-   "name": "Cross-functional teamwork"
+   "name": "Cross-functional teamwork",
+   "category": "soft"
   },
   {
    "id": "ml",
-   "name": "Machine learning"
+   "name": "Machine learning",
+   "category": "technical"
   },
   {
    "id": "cfa",
-   "name": "CFA"
+   "name": "CFA",
+   "category": "qualification"
+  }
+ ],
+ "categories": [
+  {
+   "id": "tools",
+   "name": "Tools and technologies"
+  },
+  {
+   "id": "technical",
+   "name": "Technical skills"
+  },
+  {
+   "id": "functional",
+   "name": "Functional skills"
+  },
+  {
+   "id": "soft",
+   "name": "Soft skills and work style"
+  },
+  {
+   "id": "qualification",
+   "name": "Qualifications"
   }
  ],
  "flag_types": [
@@ -788,6 +834,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: competitive",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-10-25",
    "about": "Tarang Beverages is a regional beverages company with juices, sodas and packaged water.",
    "duties": [
@@ -852,6 +899,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: competitive",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-10-03",
    "about": "Vertex Capital is a mid-sized investment firm advising family offices and listed companies.",
    "duties": [
@@ -924,6 +972,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: ₹60,000 per month",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-07",
    "about": "Quickbasket is a quick-commerce grocery delivery service in eight cities.",
    "duties": [
@@ -1016,6 +1065,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: ₹45,000 per month",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-09-21",
    "about": "Ashford Advisory is a boutique strategy advisory firm.",
    "duties": [
@@ -1098,6 +1148,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: ₹80,000 per month",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-03",
    "about": "Kiran Home Care is a home-care brand making detergents and cleaners for value-conscious households.",
    "duties": [
@@ -1180,6 +1231,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: competitive",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-12",
    "about": "Pinnacle Insurance is a general insurer selling health and motor policies through agents and online.",
    "duties": [
@@ -1262,6 +1314,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: as per industry standards",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-09-27",
    "about": "Cartwheel is an online marketplace for home and kitchen products.",
    "duties": [
@@ -1344,6 +1397,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: as per industry standards",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-23",
    "about": "Brightline Analytics Services is an analytics services firm that runs dashboards and reporting for retail clients.",
    "duties": [
@@ -1416,6 +1470,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: ₹60,000 per month",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-23",
    "about": "Meridian Securities is a stock-broking and wealth-management firm with 40 branches.",
    "duties": [
@@ -1508,6 +1563,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: competitive",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-01",
    "about": "Sahyog Small Finance Bank is a small finance bank serving micro-entrepreneurs in western and central India.",
    "duties": [
@@ -1580,6 +1636,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-25",
    "about": "Pixelpay is a digital payments company serving small merchants.",
    "duties": [
@@ -1662,6 +1719,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: ₹45,000 per month",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-09-22",
    "about": "Kestrel Consulting is a management consulting firm working with consumer and industrial clients.",
    "duties": [
@@ -1746,6 +1804,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-25",
    "about": "Nimbus Personal Care is a personal-care company known for its hair-oil and skincare ranges.",
    "duties": [
@@ -1828,6 +1887,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-09-12",
    "about": "Meridian Securities is a stock-broking and wealth-management firm with 40 branches.",
    "duties": [
@@ -1910,6 +1970,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹18 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-11",
    "about": "Harvest Bowl Foods is a packaged-foods company selling breakfast cereals and snacks in 14 states.",
    "duties": [
@@ -1982,6 +2043,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: ₹60,000 per month",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-09-25",
    "about": "Zentrova Tech is a software company building HR and payroll tools for small businesses.",
    "duties": [
@@ -2086,6 +2148,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: as per industry standards",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-21",
    "about": "Kiran Home Care is a home-care brand making detergents and cleaners for value-conscious households.",
    "duties": [
@@ -2158,6 +2221,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: competitive",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-01",
    "about": "Vertex Capital is a mid-sized investment firm advising family offices and listed companies.",
    "duties": [
@@ -2240,6 +2304,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: as per industry standards",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-07",
    "about": "Zentrova Tech is a software company building HR and payroll tools for small businesses.",
    "duties": [
@@ -2322,6 +2387,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: competitive",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-10-12",
    "about": "Orbit Logistics is a third-party logistics provider running warehouses and last-mile delivery.",
    "duties": [
@@ -2394,6 +2460,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-10-19",
    "about": "Pixelpay is a digital payments company serving small merchants.",
    "duties": [
@@ -2456,6 +2523,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹18 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-10-11",
    "about": "Sahyog Small Finance Bank is a small finance bank serving micro-entrepreneurs in western and central India.",
    "duties": [
@@ -2528,6 +2596,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: as per industry standards",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-09-21",
    "about": "Zentrova Tech is a software company building HR and payroll tools for small businesses.",
    "duties": [
@@ -2600,6 +2669,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹18 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-10-28",
    "about": "Kestrel Consulting is a management consulting firm working with consumer and industrial clients.",
    "duties": [
@@ -2662,6 +2732,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: as per industry standards",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-09-09",
    "about": "Nimbus Personal Care is a personal-care company known for its hair-oil and skincare ranges.",
    "duties": [
@@ -2744,6 +2815,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-10-26",
    "about": "Pinnacle Insurance is a general insurer selling health and motor policies through agents and online.",
    "duties": [
@@ -2836,6 +2908,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-21",
    "about": "Ashford Advisory is a boutique strategy advisory firm.",
    "duties": [
@@ -2908,6 +2981,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-14",
    "about": "Brightline Analytics Services is an analytics services firm that runs dashboards and reporting for retail clients.",
    "duties": [
@@ -2990,6 +3064,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹18 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-25",
    "about": "Tarang Beverages is a regional beverages company with juices, sodas and packaged water.",
    "duties": [
@@ -3072,6 +3147,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: ₹60,000 per month",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-11",
    "about": "Pinnacle Insurance is a general insurer selling health and motor policies through agents and online.",
    "duties": [
@@ -3144,6 +3220,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-09-26",
    "about": "Cartwheel is an online marketplace for home and kitchen products.",
    "duties": [
@@ -3216,6 +3293,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: as per industry standards",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-09-12",
    "about": "Kestrel Consulting is a management consulting firm working with consumer and industrial clients.",
    "duties": [
@@ -3308,6 +3386,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-14",
    "about": "Quickbasket is a quick-commerce grocery delivery service in eight cities.",
    "duties": [
@@ -3390,6 +3469,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹18 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-24",
    "about": "Meridian Securities is a stock-broking and wealth-management firm with 40 branches.",
    "duties": [
@@ -3482,6 +3562,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-01",
    "about": "Zentrova Tech is a software company building HR and payroll tools for small businesses.",
    "duties": [
@@ -3574,6 +3655,7 @@ window.JD_DATA = {
    "grad_year": 2028,
    "open_to_first_years": true,
    "pay": "Stipend: ₹80,000 per month",
+   "eligibility": "Open to PGDM and MBA students graduating in 2028",
    "posted": "2026-10-27",
    "about": "Ashford Advisory is a boutique strategy advisory firm.",
    "duties": [
@@ -3666,6 +3748,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: competitive",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-10-16",
    "about": "Harvest Bowl Foods is a packaged-foods company selling breakfast cereals and snacks in 14 states.",
    "duties": [
@@ -3748,6 +3831,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹14 to 16 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-17",
    "about": "Sahyog Small Finance Bank is a small finance bank serving micro-entrepreneurs in western and central India.",
    "duties": [
@@ -3820,6 +3904,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: competitive",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-09-11",
    "about": "Cartwheel is an online marketplace for home and kitchen products.",
    "duties": [
@@ -3902,6 +3987,7 @@ window.JD_DATA = {
    "grad_year": 2027,
    "open_to_first_years": false,
    "pay": "CTC: ₹18 lakh per year",
+   "eligibility": "Open to PGDM and MBA students graduating in 2027",
    "posted": "2026-10-27",
    "about": "Sahyog Small Finance Bank is a small finance bank serving micro-entrepreneurs in western and central India.",
    "duties": [
